@@ -18,15 +18,16 @@ enum BOARD_SQUARE_STATE { UNOCCUPIED, OCCUPIED_BY_P1, OCCUPIED_BY_P2 };
 struct GameBoard {
 
 private:
-    int m_board_width;
-    int m_board_height;
+    static constexpr int BOARD_WIDTH = 5;
+    static constexpr int BOARD_HEIGHT = 5;
+
     std::vector<BOARD_SQUARE_STATE> m_board;
 
 public:
     GameBoard();
 
     BOARD_SQUARE_STATE GetBoardSquare(int row, int col) const;
-    void SetBoardSquare(int row, int col);
+    void SetBoardSquare(int row, int col, BOARD_SQUARE_STATE state);
 
 };
 
