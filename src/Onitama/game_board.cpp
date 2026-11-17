@@ -15,3 +15,19 @@ void GameBoard::SetBoardSquare(int row, int col, BOARD_SQUARE_STATE state) {
     m_board.at(index) = state;
 }
 
+GameAction::GameAction(int row, int col, BOARD_SQUARE_STATE player_move) {
+    m_row = row;
+    m_col = col;
+    m_player_move = player_move;
+}
+
+GameAction::GameAction() {
+    m_row = 0;
+    m_col = 0;
+    m_player_move = UNOCCUPIED;
+}
+
+bool GameAction::operator==(const GameAction& rhs) const {
+    return m_row == rhs.m_row && m_col == rhs.m_col && m_player_move == rhs.m_player_move;
+}
+
