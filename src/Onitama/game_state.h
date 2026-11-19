@@ -2,26 +2,26 @@
 
 #include "game_board.h"
 #include <vector>
-#include <memory>
 
 /*
 * GameState class that represents the current state of an Onitama game
 */
 class GameState {
 private:
-    std::unique_ptr<GameBoard> m_game_board;
+    GameBoard m_game_board;
     GameAction m_action;
 
 public:
+    GameState();
 
-    GameBoard& GetGameBoard() const;
-    GameAction GetGameAction() const;
+    GameBoard getGameBoard() const;
+    GameAction getGameAction() const;
 
     // Changes state of game
-    void SetAndApplyAction(GameAction newAction);
+    void setAndApplyAction(GameAction newAction);
 
     // status checking
-    std::vector<MOVE> GetPossibleMoves();
-    BOARD_SQUARE_STATE CheckWin();
+    std::vector<MOVE> getLegalMoves();
+    BOARD_SQUARE_STATE checkWin();
 
 };

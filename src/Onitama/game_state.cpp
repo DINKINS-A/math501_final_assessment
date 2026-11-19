@@ -1,26 +1,30 @@
 #include "game_state.h"
 
-GameBoard& GameState::GetGameBoard() const {
-    return *m_game_board.get();
+GameState::GameState() {
+    
 }
 
-GameAction GameState::GetGameAction() const {
+GameBoard GameState::getGameBoard() const {
+    return m_game_board;
+}
+
+GameAction GameState::getGameAction() const {
     return m_action;
 }
 
 // Changes state of game
-void GameState::SetAndApplyAction(GameAction newAction){
+void GameState::setAndApplyAction(GameAction newAction){
     m_action = newAction;
 
     //update the board
-    m_game_board->SetBoardSquare(newAction.GetRow(), newAction.GetCol(), newAction.GetMove());
+    m_game_board.setBoardSquare(newAction.getRow(), newAction.getCol(), newAction.getMove());
 }
 
 // status checking
-std::vector<MOVE> GameState::GetPossibleMoves(){
+std::vector<MOVE> GameState::getLegalMoves(){
 
 }
 
-BOARD_SQUARE_STATE GameState::CheckWin(){
+BOARD_SQUARE_STATE GameState::checkWin(){
 
 }
