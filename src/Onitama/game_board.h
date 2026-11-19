@@ -14,7 +14,7 @@ GameBoard defines enums and structures for the Onitama
 // define enum's and structs used in the game
 
 // BOARD_SQUARE_STATE used for markers
-enum BOARD_SQUARE_STATE { UNOCCUPIED, OCCUPIED_BY_P1, OCCUPIED_BY_P2 };
+enum BOARD_SQUARE_STATE { NONE, P1_PAWN, P2_PAWN, P1_KING, P2_KING };
 
 // MOVES used to track all possible moves
 enum MOVE { TIGER, CRAB, MONKEY, CRANE, DRAGON, ELEPHANT, MANTIS, BOAR,
@@ -39,8 +39,8 @@ private:
 public:
     GameBoard();
 
-    BOARD_SQUARE_STATE GetBoardSquare(size_t row, size_t col) const;
-    void SetBoardSquare(size_t row, size_t col, BOARD_SQUARE_STATE state);
+    BOARD_SQUARE_STATE getBoardSquare(size_t row, size_t col) const;
+    void setBoardSquare(size_t row, size_t col, BOARD_SQUARE_STATE state);
 
 };
 
@@ -56,9 +56,9 @@ public:
     GameAction(size_t row, size_t col, BOARD_SQUARE_STATE player_move);
     GameAction();
 
-    size_t GetRow() const;
-    size_t GetCol() const;
-    BOARD_SQUARE_STATE GetMove() const;
+    size_t getRow() const;
+    size_t getCol() const;
+    BOARD_SQUARE_STATE getMove() const;
 
     bool operator==(const GameAction& rhs) const;
 
