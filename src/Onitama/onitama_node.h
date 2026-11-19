@@ -16,7 +16,7 @@ private:
     int m_visits; // the number of time visiited;
     static constexpr float m_exploration_constant = 2.0f; //Exploration parameter
 
-    std::vector<OnitamaNode> m_branches;
+    std::vector<OnitamaNode*> m_branches;
     OnitamaNode *m_parent;
     BOARD_SQUARE_STATE m_simulation_winner;
 
