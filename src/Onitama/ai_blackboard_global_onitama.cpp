@@ -14,6 +14,22 @@ AIBlackboard_GlobalOnitama* AIBlackboard_GlobalOnitama::getInstance() {
     return m_instance;
 }
 
+std::map<std::string, float>& AIBlackboard_GlobalOnitama::getMap(float*) { 
+    return m_datamap_float; 
+}
+
+std::map<std::string, std::vector<int>>& AIBlackboard_GlobalOnitama::getMap(std::vector<int>*) { 
+    return m_datamap_int_vec; 
+}
+
+std::map<std::string, std::string>& AIBlackboard_GlobalOnitama::getMap(std::string*) { 
+    return m_datamap_str; 
+}
+
+std::map<std::string, AIMath_Global::Vector2f>& AIBlackboard_GlobalOnitama::getMap(AIMath_Global::Vector2f*) { 
+    return m_datamap_vec2f; 
+}
+
 std::map<std::string, int>& AIBlackboard_GlobalOnitama::getMap(int*) {
     return m_datamap_int;
 }
