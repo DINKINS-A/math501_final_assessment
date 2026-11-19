@@ -15,10 +15,17 @@ protected:
     }
 
     // allowed map types are defined below
+    std::map<std::string, float>& getMap(float*);
+    std::map<std::string, std::vector<int>>& getMap(std::vector<int>*);
+    std::map<std::string, std::string>& getMap(std::string*); 
+    std::map<std::string, AIMath_Global::Vector2f>& getMap(AIMath_Global::Vector2f*); 
     std::map<std::string, int>& getMap(int*);
     std::map<std::string, GameState>& getMap(GameState*);
-    // TODO
 
+    std::map<std::string, float> m_datamap_float;
+    std::map<std::string, AIMath_Global::Vector2f> m_datamap_vec2f;
+    std::map<std::string, std::vector<int> > m_datamap_int_vec;
+    std::map<std::string, std::string > m_datamap_str;
     std::map<std::string, int> m_datamap_int;
     std::map<std::string, GameState> m_datamap_game_state;
 
