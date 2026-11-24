@@ -25,7 +25,8 @@ private:
     bool m_is_end_state; //if the game has resulted in a win
     BOARD_SQUARE_STATE m_active_player; // the player who acted to create this state
     // status
-    std::vector<MOVE> m_available_moves; // unexplored branches
+    //TODO set contianer instead of vec
+    std::set<MOVE> m_available_moves; // unexplored branches
 
     OnitamaNode* resolveUCTSelectionTie(std::vector <OnitamaNode*> select_nodes) const;
     float calculateUCT(OnitamaNode* node);
