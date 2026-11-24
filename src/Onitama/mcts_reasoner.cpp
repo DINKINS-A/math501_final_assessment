@@ -59,8 +59,7 @@ void MCTS_Reasoner::Think() {
     actorBlackboard->EditValue<int>("Col", best_action.getCol());
 
     // track data for output
-    std::vector<MOVE> _available_moves = _main_state.getLegalMoves();
-
+    std::set<MOVE> _available_moves = _main_state.getLegalMoves(highest_ranking_child->getActivePlayer());
     std::vector <int> _node_visits;
     std::vector <int> _node_wins;
     std::vector <int> _node_action_row;
