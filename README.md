@@ -57,7 +57,7 @@ After it is complete, you can find the file `godot-cpp-template.zip` in the `Art
 
 ## Setup
 
-The project is compile with c++20. You will need to change godot-cpp/tools/common_compiler_flags.py
+The project is written with c++20. You will need to change godot-cpp/tools/common_compiler_flags.py or have compatible compiler installed.
 
 ```
   # Require C++20

@@ -8,7 +8,7 @@ from methods import print_error
 libname = "onitama_ai_controller"
 projectdir = "game"
 
-localEnv = Environment(tools=["mingw"], CC="gcc", CXX="g++", CXXFLAGS="-std=c++20")
+localEnv = Environment(tools=["mingw", "default"], CC="gcc", CXX="g++", CXXFLAGS="-std=c++20")
 
 # Build profiles can be used to decrease compile times.
 # You can either specify "disabled_classes", OR
