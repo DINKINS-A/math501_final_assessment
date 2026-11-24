@@ -10,11 +10,12 @@ GameBoard defines enums and structures for the Onitama
 
 #include <vector>
 #include <unordered_map>
+#include <set>
 
 // define enum's and structs used in the game
 
 // BOARD_SQUARE_STATE used for markers
-enum BOARD_SQUARE_STATE { NONE, P1_PAWN, P2_PAWN, P1_KING, P2_KING };
+enum BOARD_SQUARE_STATE { ILLEGAL = -1, NONE, P1_PAWN, P2_PAWN, P1_KING, P2_KING };
 
 // MOVES used to track all possible moves
 enum MOVE { TIGER, CRAB, MONKEY, CRANE, DRAGON, ELEPHANT, MANTIS, BOAR,
@@ -23,24 +24,41 @@ enum MOVE { TIGER, CRAB, MONKEY, CRANE, DRAGON, ELEPHANT, MANTIS, BOAR,
 struct GameBoard {
 
 private:
-    static constexpr size_t BOARD_WIDTH = 5;
-    static constexpr size_t BOARD_HEIGHT = 5;
 
     // maps a human readable move to a set of coordinates representing all of the possible square the pawn could theoretically move to
-    std::unordered_map<MOVE, std::vector<std::pair<size_t, size_t>>> m_all_moves = {
-        { TIGER, { {0, -2}, {0, 1} } }, { CRAB, { {-2, 0}, {0, -1}, {2, 0} } }, { MONKEY, { {-1, -1}, {1, -1}, {1, 1}, {-1, 1} } }, { CRANE, { {0, -1}, {1, 1}, {-1, 1} } },
-        { DRAGON, { {-2, -1}, {2, -1}, {1, 1}, {-1, 1} } }, { ELEPHANT, { {-1, -1}, {1, -1}, {1, 0}, {-1, 0} } }, { MANTIS, { {-1, -1}, {0, 1} , {1, -1} } }, { BOAR, { {-1, 0}, {1, 0}, {0, -1} } },
-        { FROG, { {-1, -1}, {-2, 0}, {1, 1} } }, { GOOSE, { {-1, -1}, {1, 1}, {1, 0}, {-1, 0} } }, { HORSE, { {0, 1}, {-1, 0}, {0, -1} } }, { EEL, { {-1, -1}, {-1, 1}, {1, 0} } },
-        { RABBIT, { {1, -1}, {2, 0}, {-1, 1} } }, { ROOSTER, { {1, -1}, {-1, 1}, {1, 0}, {-1, 0} } }, { OX, { {0, 1}, {1, 0}, {0, -1} } }, { COBRA, { {1, -1}, {1, 1}, {-1, 0} } }
-    };
+    static std::unordered_map<MOVE, std::vector<std::pair<size_t, size_t>>> all_moves;
+
+    static std::pair<size_t, size_t> m_p1_shrine_location;
+    static std::pair<size_t, size_t> m_p2_shrine_location;
+
+    // The 5 moves selected for the current game
+    static std::set<MOVE> m_moves;
+
+    // The two moves available to player 1
+    std::vector<MOVE> m_p1_moves;
+    // The two moves available to player 2
+    std::vector<MOVE> m_p2_moves;
+    // The extra move in the move pool
+    MOVE m_extra_move;
 
     std::vector<BOARD_SQUARE_STATE> m_board;
 
 public:
-    GameBoard();
+    static constexpr size_t BOARD_WIDTH = 5;
+    static constexpr size_t BOARD_HEIGHT = 5;
+    static constexpr size_t MOVE_COUNT = 16;
 
+    GameBoard();
+    GameBoard(const GameBoard& copy);
+
+    std::vector<std::pair<size_t, size_t>> getActivePlayerPieceCoordinates(BOARD_SQUARE_STATE active_player);
     BOARD_SQUARE_STATE getBoardSquare(size_t row, size_t col) const;
     void setBoardSquare(size_t row, size_t col, BOARD_SQUARE_STATE state);
+    std::set<MOVE> getMoves() const;
+    std::vector<MOVE> getPlayerOneMoves() const;
+    std::vector<MOVE> getPlayerTwoMoves() const;
+    std::vector<std::pair<size_t, size_t>> getMoveCoordinates(MOVE move) const;
+    bool isLegalMove(size_t row, size_t col, BOARD_SQUARE_STATE active_player) const;
 
 };
 
