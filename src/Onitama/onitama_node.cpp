@@ -196,12 +196,13 @@ OnitamaNode* OnitamaNode::resolveUCTSelectionTie(std::vector <OnitamaNode*> sele
 */
 float OnitamaNode::calculateUCT(OnitamaNode* node) {
     //TODO change this to use correct formula
-    AIRandom_Global::getInstance()->GetRandom01();
+    return AIRandom_Global::getInstance()->GetRandom01();
 }
 
 void OnitamaNode::generatePossibleMoves() {
-    // get he legal moves from this wolrd state and asgign that to the availble moves
-    m_available_moves = m_world_state.getLegalMoves();
+    // get the legal moves from this wolrd state and asgign that to the availble moves
+    //TODO see if you need to use vec container instead of set
+    m_available_moves = m_world_state.getLegalMoves(m_active_player);
     // if there are no moves, then this is an end state, set to true
     if (m_available_moves.size() == 0) // Should never be true?
         m_is_end_state = true;
