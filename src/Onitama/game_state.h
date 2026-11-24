@@ -21,7 +21,7 @@ public:
     void setAndApplyAction(GameAction newAction);
 
     // status checking
-    std::vector<MOVE> getLegalMoves();
+    std::set<MOVE> getLegalMoves(BOARD_SQUARE_STATE active_player);
     BOARD_SQUARE_STATE checkWin();
 
 };
