@@ -102,7 +102,7 @@ std::vector<std::pair<size_t, size_t>> GameBoard::getMoveCoordinates(MOVE move) 
     return all_moves.at(move);
 }
 
-bool GameBoard::isLegalMove(size_t row, size_t col, BOARD_SQUARE_STATE active_player) const {
+bool GameBoard::isLegalMoveForPlayer(size_t row, size_t col, BOARD_SQUARE_STATE active_player) const {
     // check if the target square is outside of the board
     BOARD_SQUARE_STATE result_square = getBoardSquare(row, col);
     // check if the piece would land on one of the active player's pieces
@@ -120,16 +120,18 @@ bool GameBoard::isLegalMove(size_t row, size_t col, BOARD_SQUARE_STATE active_pl
     return false;
 }
 
-GameAction::GameAction(size_t row, size_t col, BOARD_SQUARE_STATE player_move) {
+GameAction::GameAction(size_t row, size_t col, BOARD_SQUARE_STATE player_marker, int move) {
     m_row = row;
     m_col = col;
-    m_player_move = player_move;
+    m_player_marker = player_marker;
+    m_move = MOVE(move);
 }
 
 GameAction::GameAction() {
     m_row = 0;
     m_col = 0;
-    m_player_move = NONE;
+    m_player_marker = NONE;
+    m_move = MOVE::TIGER; // Might need to create an 'unitialized' move state
 }
 
 size_t GameAction::getRow() const {
@@ -140,11 +142,17 @@ size_t GameAction::getCol() const {
     return m_col;
 }
 
-BOARD_SQUARE_STATE GameAction::getMove() const {
-    return m_player_move;
+MOVE GameAction::getMove() const {
+    return m_move;
+}
+
+BOARD_SQUARE_STATE GameAction::getPlayerMarker() const {
+    return m_player_marker;
 }
 
 bool GameAction::operator==(const GameAction& rhs) const {
-    return m_row == rhs.m_row && m_col == rhs.m_col && m_player_move == rhs.m_player_move;
+    return m_row == rhs.m_row && m_col == rhs.m_col &&
+           m_player_marker == rhs.m_player_marker &&
+           m_move == rhs.m_move;
 }
 

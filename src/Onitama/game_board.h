@@ -58,7 +58,7 @@ public:
     std::vector<MOVE> getPlayerOneMoves() const;
     std::vector<MOVE> getPlayerTwoMoves() const;
     std::vector<std::pair<size_t, size_t>> getMoveCoordinates(MOVE move) const;
-    bool isLegalMove(size_t row, size_t col, BOARD_SQUARE_STATE active_player) const;
+    bool isLegalMoveForPlayer(size_t row, size_t col, BOARD_SQUARE_STATE active_player) const;
 
 };
 
@@ -68,15 +68,17 @@ struct GameAction {
 private:
     size_t m_row;
     size_t m_col;
-    BOARD_SQUARE_STATE m_player_move;
+    BOARD_SQUARE_STATE m_player_marker;
+    MOVE m_move;
 
 public:
-    GameAction(size_t row, size_t col, BOARD_SQUARE_STATE player_move);
+    GameAction(size_t row, size_t col, BOARD_SQUARE_STATE player_marker, int move);
     GameAction();
 
     size_t getRow() const;
     size_t getCol() const;
-    BOARD_SQUARE_STATE getMove() const;
+    BOARD_SQUARE_STATE getPlayerMarker() const;
+    MOVE getMove() const;
 
     bool operator==(const GameAction& rhs) const;
 
