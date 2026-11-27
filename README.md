@@ -68,3 +68,11 @@ The project is written with c++20. You will need to change godot-cpp/tools/commo
   else:
       env.Append(CXXFLAGS=["-std=c++20"])
 ```
+## Code Reuse
+# AI Framework
+All code within the AI framework src directory was provided by the MATH501 module instructor.
+
+The source code I have written heavily relies on this framework.
+
+# AI-related Classes
+Some of the classes were written by referencing the Week4 MCTS lab in MATH501.
