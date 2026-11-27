@@ -23,11 +23,13 @@ void AIConstructor_MCTS::DefineActions()
 
 		int _row = actor->GetBBValue<int>("Row");
 		int _col = actor->GetBBValue<int>("Col");
+		int _move = actor->GetBBValue<int>("SelectedMove");
+		
 
-		actor->MakeMove(_row, _col);
+		actor->MakeMove(_row, _col, _move);
 
 		return ActionStatus::ACTION_SUCCESS;
-		};
+	};
 
 
 	// Link the function to an identifier
