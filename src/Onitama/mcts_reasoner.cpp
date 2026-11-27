@@ -57,6 +57,7 @@ void MCTS_Reasoner::Think() {
     // update the blackboard with the selected action
     actorBlackboard->EditValue<int>("Row", best_action.getRow());
     actorBlackboard->EditValue<int>("Col", best_action.getCol());
+    actorBlackboard->EditValue<int>("SelectedMove", int(best_action.getMove()));
 
     // track data for output
     std::set<MOVE> _available_moves = _main_state.getLegalMoves(highest_ranking_child->getActivePlayer());
@@ -66,6 +67,7 @@ void MCTS_Reasoner::Think() {
     std::vector <int> _node_action_col;
 
     m_global_blackboard->editValue<AIMath_Global::Vector2f>("AIMove", AIMath_Global::Vector2f(best_action.getRow(), best_action.getCol()));
+    m_global_blackboard->editValue<int>("AISelectedMove", int(best_action.getMove()));
 
     for (int i = 0; i < m_root_node->getBranches().size(); i++)
 	{
