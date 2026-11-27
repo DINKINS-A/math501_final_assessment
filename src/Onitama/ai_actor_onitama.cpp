@@ -53,7 +53,7 @@ void AIActor_Onitama::PreTransition() {
 
 }
 
-void AIActor_Onitama::MakeMove(int _row, int _col) {
+void AIActor_Onitama::MakeMove(int _row, int _col, int _move) {
     	if (gameController == nullptr)
 	{
 		std::cout << "ERROR - gameController in AIActor_Onitama is null" << std::endl;
@@ -61,6 +61,6 @@ void AIActor_Onitama::MakeMove(int _row, int _col) {
 	else
 	{
         // TODO: implement game controller
-		//gameController->MakeMove(_row, _col);
+		gameController->makeMove(_row, _col, _move);
 	}
 }
