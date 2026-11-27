@@ -28,7 +28,7 @@ public:
     void update(float dt);
     void handleKeyPress(); // TODO see how to interface with godot
     void handleMousePress();
-    void makeMove(size_t row, size_t col);
+    void makeMove(size_t row, size_t col, int move);
 
     // Game Status
     void startGame();
@@ -41,7 +41,7 @@ protected:
 
 private:
     // constants
-    const int MAX_ITERATIONS = 1000;
+    const int MAX_RUNS = 1000;
 
     // status
     bool m_game_running;
@@ -65,6 +65,7 @@ private:
     AIConstructor_MCTS m_mcts_constructor;
 
     // Game Status
+    void progressNextTurn();
     void nextTurn();
     void aiTurn();
     bool isValidMove(size_t row, size_t col);
@@ -78,7 +79,7 @@ private:
     BOARD_SQUARE_STATE getOppositeMarker(BOARD_SQUARE_STATE marker);
     bool checkWin();
 
-    StartingPlayer StartingPlayer = StartingPlayer::RANDOM;
+    StartingPlayer startingPlayer = StartingPlayer::RANDOM;
 
     // AI Initialization
     void initAI();
