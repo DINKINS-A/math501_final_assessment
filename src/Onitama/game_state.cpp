@@ -17,7 +17,7 @@ void GameState::setAndApplyAction(GameAction newAction){
     m_action = newAction;
 
     //update the board
-    m_game_board.setBoardSquare(newAction.getRow(), newAction.getCol(), newAction.getMove());
+    m_game_board.setBoardSquare(newAction.getRow(), newAction.getCol(), newAction.getPlayerMarker());
 }
 
 // status checking
@@ -34,7 +34,7 @@ std::set<MOVE> GameState::getLegalMoves(BOARD_SQUARE_STATE active_player){
                 // for each of the active player's pieces
                 for (std::pair<size_t, size_t>& piece_coordinate: active_player_piece_coordinates) {
                     // get the legality of the move
-                    legal = m_game_board.isLegalMove(piece_coordinate.first + target_coordinate.first,
+                    legal = m_game_board.isLegalMoveForPlayer(piece_coordinate.first + target_coordinate.first,
                                                              piece_coordinate.second + target_coordinate.second,
                                                              active_player);
                     // add it to the set of legal moves if its legal
