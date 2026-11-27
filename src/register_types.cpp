@@ -1,5 +1,5 @@
 #include "register_types.h"
-#include "Onitama/summator.h"
+#include "Onitama/game_controller.h"
 
 #include <gdextension_interface.h>
 #include <godot_cpp/core/class_db.hpp>
@@ -14,7 +14,7 @@ void initialize_gdextension_types(ModuleInitializationLevel p_level)
 		return;
 	}
 
-	GDREGISTER_CLASS(Summator);
+	GDREGISTER_CLASS(GameController);
 }
 
 void uninitialize_gdextension_types(ModuleInitializationLevel p_level) {
