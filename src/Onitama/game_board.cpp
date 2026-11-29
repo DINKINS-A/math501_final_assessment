@@ -55,11 +55,11 @@ GameBoard::GameBoard(const GameBoard& copy) : m_p1_moves{copy.m_p1_moves}, m_p2_
 m_extra_move{copy.m_extra_move}, m_board{copy.m_board} {
 }
 
-std::vector<std::pair<int, int>> GameBoard::getActivePlayerPieceCoordinates(BOARD_SQUARE_STATE active_player) {
+std::vector<std::pair<int, int>> GameBoard::getActivePlayerPieceCoordinates(BoardSquareState active_player) {
     std::vector<std::pair<int, int>> coordinates;
     for (size_t row = 0; row < BOARD_HEIGHT; ++row)
         for (size_t col = 0; col < BOARD_WIDTH; ++col) {
-            BOARD_SQUARE_STATE current_square = m_board.at(row * BOARD_HEIGHT + col); //TODO - interference with const qualification
+            BoardSquareState current_square = m_board.at(row * BOARD_HEIGHT + col); //TODO - interference with const qualification
             switch (active_player)
             {
                 case P1_KING:
@@ -77,13 +77,13 @@ std::vector<std::pair<int, int>> GameBoard::getActivePlayerPieceCoordinates(BOAR
     return coordinates;
 }
 
-BOARD_SQUARE_STATE GameBoard::getBoardSquare(size_t row, size_t col) const {
+BoardSquareState GameBoard::getBoardSquare(size_t row, size_t col) const {
     if (row < 0 || col < 0 || row >= BOARD_HEIGHT || col >= BOARD_WIDTH) return ILLEGAL;
     size_t index = BOARD_HEIGHT * row + col;
     return m_board.at(index);
 }
 
-void GameBoard::setBoardSquare(size_t row, size_t col, BOARD_SQUARE_STATE state) {
+void GameBoard::setBoardSquare(size_t row, size_t col, BoardSquareState state) {
     size_t index = BOARD_HEIGHT * row + col;
     m_board.at(index) = state;
 }
@@ -108,13 +108,13 @@ std::vector<std::pair<int, int>> GameBoard::getMoveCoordinates(MOVE_CARD move_ca
     return all_moves.at(move_card);
 }
 
-std::pair<size_t, size_t> GameBoard::getShrineCoordinates(BOARD_SQUARE_STATE player) const {
+std::pair<size_t, size_t> GameBoard::getShrineCoordinates(BoardSquareState player) const {
     return player == P1_KING ? m_p1_shrine_location : m_p2_shrine_location;
 }
 
-bool GameBoard::isLegalMoveForPlayer(size_t row, size_t col, BOARD_SQUARE_STATE active_player) const {
+bool GameBoard::isLegalMoveForPlayer(size_t row, size_t col, BoardSquareState active_player) const {
     // check if the target square is outside of the board
-    BOARD_SQUARE_STATE result_square = getBoardSquare(row, col);
+    BoardSquareState result_square = getBoardSquare(row, col);
     // check if the piece would land on one of the active player's pieces
     if (result_square != ILLEGAL) {
         switch (active_player)
@@ -138,11 +138,11 @@ void GameBoard::setExtraMoveCard(MOVE_CARD new_move_card) {
     m_extra_move = new_move_card;
 }
 
-std::vector<BOARD_SQUARE_STATE> GameBoard::getBoardState() const {
+std::vector<BoardSquareState> GameBoard::getBoardState() const {
     return m_board;
 }
 
-GameAction::GameAction(OnitamaMove move, BOARD_SQUARE_STATE player_marker) {
+GameAction::GameAction(OnitamaMove move, BoardSquareState player_marker) {
     m_player_marker = player_marker;
     m_move = move;
 }
@@ -151,7 +151,7 @@ GameAction::GameAction() : m_move{} {
     m_player_marker = NONE;
 }
 
-BOARD_SQUARE_STATE GameAction::getPlayerMarker() const {
+BoardSquareState GameAction::getPlayerMarker() const {
     return m_player_marker;
 }
 
