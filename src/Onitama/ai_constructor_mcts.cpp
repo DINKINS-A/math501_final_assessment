@@ -21,12 +21,12 @@ void AIConstructor_MCTS::DefineActions()
 	auto makeMoveFunction = [](AIBrainBlackboardBase& bb) -> ActionStatus {
 		AIActor_Onitama* actor = static_cast<AIActor_Onitama*>(bb.GetActorContext());
 
-		int _row = actor->GetBBValue<int>("Row");
-		int _col = actor->GetBBValue<int>("Col");
+		std::pair<int, int> _start = actor->GetBBValue<std::pair<int, int>>("StartCoord");
+		std::pair<int, int> _end = actor->GetBBValue<std::pair<int, int>>("EndCoord");
 		int _move = actor->GetBBValue<int>("SelectedMove");
 		
 
-		actor->MakeMove(_row, _col, _move);
+		actor->MakeMove(_start, _end, _move);
 
 		return ActionStatus::ACTION_SUCCESS;
 	};
