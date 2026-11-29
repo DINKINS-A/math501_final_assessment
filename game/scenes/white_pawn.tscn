@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://h3xdhcqld4a4"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_efuno"]
+load_path = "res://.godot/imported/ChessAssets.png-2e5200d31760174b8bf90caf5f4b4c35.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cmt4q"]
+atlas = SubResource("CompressedTexture2D_efuno")
+region = Rect2(48, 40, 13, 16)
+
+[node name="WhitePawn" type="TextureButton" unique_id=1223872232]
+custom_minimum_size = Vector2(100, 100)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 1
+texture_normal = SubResource("AtlasTexture_cmt4q")
+stretch_mode = 0

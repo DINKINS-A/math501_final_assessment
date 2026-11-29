@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bg3jboef2uy1"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_t18me"]
+load_path = "res://.godot/imported/ChessAssets.png-2e5200d31760174b8bf90caf5f4b4c35.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0jmyi"]
+atlas = SubResource("CompressedTexture2D_t18me")
+region = Rect2(48, 83, 13, 21)
+
+[node name="WhiteQueen" type="TextureButton" unique_id=273973221]
+custom_minimum_size = Vector2(100, 100)
+offset_right = 100.0
+offset_bottom = 100.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 1
+texture_normal = SubResource("AtlasTexture_0jmyi")
+stretch_mode = 0
