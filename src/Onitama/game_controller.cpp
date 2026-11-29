@@ -20,6 +20,8 @@ void GameController::_bind_methods() {
     ClassDB::bind_method(D_METHOD("update"), &GameController::update);
     ClassDB::bind_method(D_METHOD("handleMousePress"), &GameController::handleMousePress);
     ClassDB::bind_method(D_METHOD("makeMove", "start_row", "start_col", "end_row", "end_col", "move"), &GameController::makeMove);
+    ClassDB::bind_method(D_METHOD("getBoardState"), &GameController::getBoardState);
+    ClassDB::bind_method(D_METHOD("isGameRunning"), &GameController::isGameRunning);
 }
 
 //Initialization
@@ -192,6 +194,13 @@ bool GameController::checkWin() {
      if (winner != NONE)
         stopGame();
     return winner != NONE;
+}
+
+Array GameController::getBoardState() const {
+    Array board_state {};
+    for (BOARD_SQUARE_STATE& square_state: m_main_game_state.getGameBoard().getBoardState())
+        board_state.append(square_state);
+    return board_state;
 }
 
 // AI Initialization

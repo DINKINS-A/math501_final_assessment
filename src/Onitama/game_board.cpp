@@ -8,13 +8,6 @@ std::unordered_map<MOVE_CARD, std::vector<std::pair<int, int>>> GameBoard::all_m
         { RABBIT, { {-1, 1}, {0, 2}, {1, -1} } }, { ROOSTER, { {-1, 1}, {1, -1}, {0, 1}, {0, -1} } }, { OX, { {1, 0}, {0, 1}, {-1, 0} } }, { COBRA, { {-1, 1}, {1, 1}, {0, -1} } }
     };
 
-    // {
-    //     { TIGER, { {0, -2}, {0, 1} } }, { CRAB, { {-2, 0}, {0, -1}, {2, 0} } }, { MONKEY, { {-1, -1}, {1, -1}, {1, 1}, {-1, 1} } }, { CRANE, { {0, -1}, {1, 1}, {-1, 1} } },
-    //     { DRAGON, { {-2, -1}, {2, -1}, {1, 1}, {-1, 1} } }, { ELEPHANT, { {-1, -1}, {1, -1}, {1, 0}, {-1, 0} } }, { MANTIS, { {-1, -1}, {0, 1} , {1, -1} } }, { BOAR, { {-1, 0}, {1, 0}, {0, -1} } },
-    //     { FROG, { {-1, -1}, {-2, 0}, {1, 1} } }, { GOOSE, { {-1, -1}, {1, 1}, {1, 0}, {-1, 0} } }, { HORSE, { {0, 1}, {-1, 0}, {0, -1} } }, { EEL, { {-1, -1}, {-1, 1}, {1, 0} } },
-    //     { RABBIT, { {1, -1}, {2, 0}, {-1, 1} } }, { ROOSTER, { {1, -1}, {-1, 1}, {1, 0}, {-1, 0} } }, { OX, { {0, 1}, {1, 0}, {0, -1} } }, { COBRA, { {1, -1}, {1, 1}, {-1, 0} } }
-    // };
-
 std::pair<size_t, size_t> GameBoard::m_p1_shrine_location = std::make_pair<size_t, size_t>(0, 2);
 std::pair<size_t, size_t> GameBoard::m_p2_shrine_location = std::make_pair<size_t, size_t>(4, 2);
 
@@ -143,6 +136,10 @@ MOVE_CARD GameBoard::getExtraMoveCard() const {
 
 void GameBoard::setExtraMoveCard(MOVE_CARD new_move_card) {
     m_extra_move = new_move_card;
+}
+
+std::vector<BOARD_SQUARE_STATE> GameBoard::getBoardState() const {
+    return m_board;
 }
 
 GameAction::GameAction(OnitamaMove move, BOARD_SQUARE_STATE player_marker) {

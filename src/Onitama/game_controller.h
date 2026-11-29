@@ -78,6 +78,7 @@ private:
     // Gets and Checks
     BOARD_SQUARE_STATE getOppositeMarker(BOARD_SQUARE_STATE marker);
     bool checkWin();
+    Array getBoardState() const;
 
     StartingPlayer startingPlayer = StartingPlayer::RANDOM;
 

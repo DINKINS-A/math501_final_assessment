@@ -17,7 +17,7 @@ GameBoard defines enums and structures for the Onitama
 // define enum's and structs used in the game
 
 // BOARD_SQUARE_STATE used for markers
-enum BOARD_SQUARE_STATE { ILLEGAL = -1, NONE, P1_PAWN, P2_PAWN, P1_KING, P2_KING };
+enum BOARD_SQUARE_STATE { ILLEGAL, NONE, P1_PAWN, P2_PAWN, P1_KING, P2_KING };
 
 struct GameBoard {
 
@@ -54,6 +54,7 @@ public:
     void setPlayerOneMoves(std::set<MOVE_CARD> new_moves);
     void setPlayerTwoMoves(std::set<MOVE_CARD> new_moves);
     MOVE_CARD getExtraMoveCard() const;
+    std::vector<BOARD_SQUARE_STATE> getBoardState() const;
     void setExtraMoveCard(MOVE_CARD new_move_card);
     std::vector<std::pair<int, int>> getMoveCoordinates(MOVE_CARD move_card) const;
     std::pair<size_t, size_t> getShrineCoordinates(BOARD_SQUARE_STATE player) const;
