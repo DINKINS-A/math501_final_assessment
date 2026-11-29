@@ -2,7 +2,7 @@
 
 /*
 GameBoard defines enums and structures for the Onitama
- - BOARD_SQUARE_STATE used for pawns
+ - BoardSquareState used for pawns
  - GameBoard to represent a 5x5 game board
  - GameAction to represent an action taken by a player (i.e. P1 moves pawn to row 1, col 2)
 
@@ -16,8 +16,8 @@ GameBoard defines enums and structures for the Onitama
 
 // define enum's and structs used in the game
 
-// BOARD_SQUARE_STATE used for markers
-enum BOARD_SQUARE_STATE { ILLEGAL, NONE, P1_PAWN, P2_PAWN, P1_KING, P2_KING };
+// BoardSquareState used for markers
+enum BoardSquareState { ILLEGAL, NONE, P1_PAWN, P2_PAWN, P1_KING, P2_KING };
 
 struct GameBoard {
 
@@ -36,7 +36,7 @@ private:
     // The extra move in the move pool
     MOVE_CARD m_extra_move;
 
-    std::vector<BOARD_SQUARE_STATE> m_board;
+    std::vector<BoardSquareState> m_board;
 
 public:
     static constexpr size_t BOARD_WIDTH = 5;
@@ -46,19 +46,19 @@ public:
     GameBoard();
     GameBoard(const GameBoard& copy);
 
-    std::vector<std::pair<int, int>> getActivePlayerPieceCoordinates(BOARD_SQUARE_STATE active_player);
-    BOARD_SQUARE_STATE getBoardSquare(size_t row, size_t col) const;
-    void setBoardSquare(size_t row, size_t col, BOARD_SQUARE_STATE state);
+    std::vector<std::pair<int, int>> getActivePlayerPieceCoordinates(BoardSquareState active_player);
+    BoardSquareState getBoardSquare(size_t row, size_t col) const;
+    void setBoardSquare(size_t row, size_t col, BoardSquareState state);
     std::set<MOVE_CARD> getPlayerOneMoves() const;
     std::set<MOVE_CARD> getPlayerTwoMoves() const;
     void setPlayerOneMoves(std::set<MOVE_CARD> new_moves);
     void setPlayerTwoMoves(std::set<MOVE_CARD> new_moves);
     MOVE_CARD getExtraMoveCard() const;
-    std::vector<BOARD_SQUARE_STATE> getBoardState() const;
+    std::vector<BoardSquareState> getBoardState() const;
     void setExtraMoveCard(MOVE_CARD new_move_card);
     std::vector<std::pair<int, int>> getMoveCoordinates(MOVE_CARD move_card) const;
-    std::pair<size_t, size_t> getShrineCoordinates(BOARD_SQUARE_STATE player) const;
-    bool isLegalMoveForPlayer(size_t row, size_t col, BOARD_SQUARE_STATE active_player) const;
+    std::pair<size_t, size_t> getShrineCoordinates(BoardSquareState player) const;
+    bool isLegalMoveForPlayer(size_t row, size_t col, BoardSquareState active_player) const;
 
 };
 
@@ -66,15 +66,15 @@ public:
 struct GameAction {
 
 private:
-    BOARD_SQUARE_STATE m_player_marker;
+    BoardSquareState m_player_marker;
     OnitamaMove m_move;
 
 public:
-    GameAction(OnitamaMove move, BOARD_SQUARE_STATE player_marker);
+    GameAction(OnitamaMove move, BoardSquareState player_marker);
     GameAction();
 
 
-    BOARD_SQUARE_STATE getPlayerMarker() const;
+    BoardSquareState getPlayerMarker() const;
     OnitamaMove getMove() const;
 
     bool operator==(const GameAction& rhs) const;
