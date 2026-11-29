@@ -16,12 +16,15 @@ public:
 
     GameBoard getGameBoard() const;
     GameAction getGameAction() const;
+    void setGameBoard(const GameBoard& board);
 
     // Changes state of game
     void setAndApplyAction(GameAction newAction);
 
     // status checking
-    std::set<MOVE> getLegalMoves(BOARD_SQUARE_STATE active_player);
+    std::set<OnitamaMove> getLegalMoves(BOARD_SQUARE_STATE active_player);
     BOARD_SQUARE_STATE checkWin();
 
+    // helper
+    std::vector<std::pair<int, int>> mirrorTargetCoordinates(std::vector<std::pair<int, int>> coordinates) const;
 };
