@@ -141,29 +141,40 @@ OnitamaNode* OnitamaNode::expand() {
  * Simulate - will perform this Simulate step of the MCTS algorithm
  * will play random moves until a end state is found, and set the simulationWinner
  */
-void OnitamaNode::simulate(BOARD_SQUARE_STATE player_turn) {
-    if (AIRandom_Global::getInstance()->GetRandom01() >= 0.5f)
-        m_simulation_winner = P1_KING;
-    else
-        m_simulation_winner = P2_KING;
+void OnitamaNode::simulate(BOARD_SQUARE_STATE starting_turn) {
 
-    // Make copy of Game State
-    // Set active player
     // If game state has current winner:
-    //     SET simulation winner
-    //     RETURN
+    if (m_world_state.checkWin()) {
+        // SET simulation winner
+        m_simulation_winner = m_active_player;
+        // RETURN
+        return;
+    }
+
+        // Make copy of Game State
+    GameState game_state_copy = m_world_state;
+    // Set active player
+    m_active_player = starting_turn;
 
     // WHILE game state NOT has winner:
-    //     Get all possible Moves
-    //     Randomly select one possible move
-    //     Apply Move to Game State
-    //     Clear possible moves
-    //     use CheckWin() see game state has a current winner
-    //     IF game state has current winner:
-    //         SET simulation_winner
-    //     RETURN
-    //     ELSE
-    //         Set active plyaer for next turn
+    while(game_state_copy.checkWin() == NONE){
+        //     Get all possible Moves
+        std::set<OnitamaMove> possible_moves = game_state_copy.getLegalMoves(m_active_player);
+        //     Randomly select one possible move
+        size_t selected_move = AIRandom_Global::getInstance()->GetRandomValue(float(possible_moves.size()));
+        auto set_iterator = possible_moves.begin();
+        std::advance(set_iterator, selected_move);
+        //     Apply Move to Game State
+        game_state_copy.setAndApplyAction(GameAction(*set_iterator, m_active_player));
+        //     Clear possible moves
+        //     use CheckWin() see game state has a current winner
+        if (game_state_copy.checkWin()) {
+            m_simulation_winner = m_active_player;
+            return;
+        }
+        else
+            m_active_player = getOppositeMove(m_active_player);
+    }
 }
 
 void OnitamaNode::backPropagate(int reward) {
