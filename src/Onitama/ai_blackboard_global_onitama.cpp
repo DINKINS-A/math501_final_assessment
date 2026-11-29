@@ -38,3 +38,14 @@ std::map<std::string, GameState>& AIBlackboard_GlobalOnitama::getMap(GameState*)
     return m_datamap_game_state;
 }
 
+std::map<std::string, std::pair<int, int>>& AIBlackboard_GlobalOnitama::getMap(std::pair<int, int>*) {
+    return m_datamap_pair_int;
+}
+
+std::map<std::string, std::vector<std::pair<int, int>>>& AIBlackboard_GlobalOnitama::getMap(std::vector<std::pair<int, int>>*) {
+    return m_datamap_vec_pair_int;
+}
+
+std::map<std::string, std::vector<OnitamaMove>>& AIBlackboard_GlobalOnitama::getMap(std::vector<OnitamaMove>*) {
+    return m_datamap_vec_onitama_move;
+}

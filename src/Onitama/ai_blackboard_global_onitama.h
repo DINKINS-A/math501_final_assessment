@@ -1,6 +1,7 @@
 #pragma once
 #include "../AI_Framework/Global/AIBlackboard_Global.h"
 #include "game_state.h"
+#include "onitama_move.h"
 
 class AIBlackboard_GlobalOnitama {
 
@@ -21,6 +22,9 @@ protected:
     std::map<std::string, AIMath_Global::Vector2f>& getMap(AIMath_Global::Vector2f*); 
     std::map<std::string, int>& getMap(int*);
     std::map<std::string, GameState>& getMap(GameState*);
+    std::map<std::string, std::pair<int, int>>& getMap(std::pair<int, int>*);
+    std::map<std::string, std::vector<std::pair<int, int>>>& getMap(std::vector<std::pair<int, int>>*);
+    std::map<std::string, std::vector<OnitamaMove>>& getMap(std::vector<OnitamaMove>*);
 
     std::map<std::string, float> m_datamap_float;
     std::map<std::string, AIMath_Global::Vector2f> m_datamap_vec2f;
@@ -28,6 +32,9 @@ protected:
     std::map<std::string, std::string > m_datamap_str;
     std::map<std::string, int> m_datamap_int;
     std::map<std::string, GameState> m_datamap_game_state;
+    std::map<std::string, std::pair<int, int>> m_datamap_pair_int;
+    std::map<std::string, std::vector<std::pair<int, int>>> m_datamap_vec_pair_int;
+    std::map<std::string, std::vector<OnitamaMove>> m_datamap_vec_onitama_move;
 
 public:
     // singleton class that represents the blackboard 
