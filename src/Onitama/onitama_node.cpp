@@ -79,12 +79,18 @@ OnitamaNode* OnitamaNode::select() {
 
     // UCT based selection
     // Assume the branch with the hightest UCT is at the end of the list
+    OnitamaNode* selected_branch = m_branches.back();
+    float highest_uct_score = calculateUCT(selected_branch);
     // Find the branch with the highest UCT
-    int randomBranch = rand() % m_branches.size();
-    OnitamaNode* seleceted_branch = m_branches[randomBranch];
+    for (auto branch_it = m_branches.begin(); branch_it != m_branches.end(); ++branch_it) {
+        float current_child_uct_score = calculateUCT(*branch_it);
+        if (current_child_uct_score > highest_uct_score) {
+            highest_uct_score = current_child_uct_score;
+            selected_branch = *branch_it;
+        }
+    }
 
-
-    return seleceted_branch->select();
+    return selected_branch->select();
 }
 
 /*
