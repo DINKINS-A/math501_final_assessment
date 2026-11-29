@@ -8,10 +8,7 @@ AIActor_Onitama::AIActor_Onitama() {
 }
 
 AIActor_Onitama::~AIActor_Onitama() {
-    if (gameController) {
-        delete gameController;
-        gameController = nullptr;
-    }
+
 }
 
 // AIActorBase overrides
@@ -53,14 +50,13 @@ void AIActor_Onitama::PreTransition() {
 
 }
 
-void AIActor_Onitama::MakeMove(int _row, int _col, int _move) {
-    	if (gameController == nullptr)
+void AIActor_Onitama::MakeMove(std::pair<int, int> _start, std::pair<int, int> _end, int move) {
+    if (gameController == nullptr)
 	{
 		std::cout << "ERROR - gameController in AIActor_Onitama is null" << std::endl;
 	}
 	else
 	{
-        // TODO: implement game controller
-		gameController->makeMove(_row, _col, _move);
+		gameController->makeMove(_start.first, _start.second, _end.first, _end.second, move);
 	}
 }

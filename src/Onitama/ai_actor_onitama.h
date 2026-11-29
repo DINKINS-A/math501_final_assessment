@@ -14,7 +14,7 @@ public:
     void Update(float _dt) override;
     void PreTransition() override;//State Transition Functions
 
-    void MakeMove(int _row, int _col, int _move);
+    void MakeMove(std::pair<int, int> _start, std::pair<int, int> _end, int move);
 
     GameController* gameController;
 };
