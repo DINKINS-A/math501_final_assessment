@@ -54,3 +54,25 @@ It triggers automatically for each pushed change. You can find and edit it in [b
 There is also a workflow ([make_build.yml](.github/workflows/make_build.yml)) that builds the GDExtension for all supported platforms that you can use to create releases.
 You can trigger this workflow manually from the `Actions` tab on GitHub.
 After it is complete, you can find the file `godot-cpp-template.zip` in the `Artifacts` section of the workflow run.
+
+## Setup
+
+The project is written with c++20. You will need to change godot-cpp/tools/common_compiler_flags.py or have compatible compiler installed.
+
+```
+  # Require C++20
+  if env.get("is_msvc", False):
+      env.Append(CXXFLAGS=["/std:c++20"])
+      # Allow use of `__cplusplus` macro to determine C++ standard universally.
+      env.Append(CXXFLAGS=["/Zc:__cplusplus"])
+  else:
+      env.Append(CXXFLAGS=["-std=c++20"])
+```
+## Code Reuse
+# AI Framework
+All code within the AI framework src directory was provided by the MATH501 module instructor.
+
+The source code I have written heavily relies on this framework.
+
+# AI-related Classes
+Some of the classes were written by referencing the Week4 MCTS lab in MATH501.
