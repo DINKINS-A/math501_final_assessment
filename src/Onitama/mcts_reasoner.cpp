@@ -15,8 +15,8 @@ void MCTS_Reasoner::Think() {
 
     //update blackboard for status tracking
     GameState _main_state = m_global_blackboard->getValue<GameState>("GameState");
-    BOARD_SQUARE_STATE _player_marker = (BOARD_SQUARE_STATE)m_global_blackboard->getValue<int>("PlayerMarker");
-    BOARD_SQUARE_STATE _ai_marker = (BOARD_SQUARE_STATE)m_global_blackboard->getValue<int>("AIMarker");
+    BoardSquareState _player_marker = (BoardSquareState)m_global_blackboard->getValue<int>("PlayerMarker");
+    BoardSquareState _ai_marker = (BoardSquareState)m_global_blackboard->getValue<int>("AIMarker");
     int _max_runs = m_global_blackboard->getValue<int>("MaxRuns");
 
     // set the active player and the current main game state
