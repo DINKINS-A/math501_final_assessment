@@ -1,5 +1,6 @@
 #include "mcts_reasoner.h"
 #include <iostream>
+#include <algorithm>
 
 bool MCTS_Reasoner::Init(std::string _id, AIBrainBlackboardBase& _context) {
     actorBlackboard = &_context;
@@ -55,37 +56,44 @@ void MCTS_Reasoner::Think() {
     selectedOption = options[0].get();
 
     // update the blackboard with the selected action
-    actorBlackboard->EditValue<int>("Row", best_action.getRow());
-    actorBlackboard->EditValue<int>("Col", best_action.getCol());
-    actorBlackboard->EditValue<int>("SelectedMove", int(best_action.getMove()));
+    actorBlackboard->EditValue<std::pair<int, int>>("StartCoord", best_action.getMove().getStartingCoordinate());
+    actorBlackboard->EditValue<std::pair<int, int>>("EndCoord", best_action.getMove().getEndingCoordinate());
+    actorBlackboard->EditValue<int>("SelectedMove", int(best_action.getMove().getMoveCard()));
 
     // track data for output
-    std::set<MOVE> _available_moves = _main_state.getLegalMoves(highest_ranking_child->getActivePlayer());
+    std::set<OnitamaMove> _available_moves = _main_state.getLegalMoves(highest_ranking_child->getActivePlayer());
     std::vector <int> _node_visits;
     std::vector <int> _node_wins;
-    std::vector <int> _node_action_row;
-    std::vector <int> _node_action_col;
+    std::vector <std::pair<int, int>> _node_action_start_coordinate;
+    std::vector <std::pair<int, int>> _node_action_end_coordinate;
+    std::vector <OnitamaMove> _moves;
 
-    m_global_blackboard->editValue<AIMath_Global::Vector2f>("AIMove", AIMath_Global::Vector2f(best_action.getRow(), best_action.getCol()));
-    m_global_blackboard->editValue<int>("AISelectedMove", int(best_action.getMove()));
+    //TODO - Update this for starting and ending coordinate
+    m_global_blackboard->editValue<AIMath_Global::Vector2f>("AIMove", AIMath_Global::Vector2f(best_action.getMove().getEndingCoordinate().first, best_action.getMove().getEndingCoordinate().second));
 
     for (int i = 0; i < m_root_node->getBranches().size(); i++)
 	{
-		int _r = m_root_node->getBranches()[i]->getGameState().getGameAction().getRow();
-		int _c = m_root_node->getBranches()[i]->getGameState().getGameAction().getCol();
+		std::pair<int, int> _start = m_root_node->getBranches()[i]->getGameState().getGameAction().getMove().getStartingCoordinate();
+		std::pair<int, int> _end = m_root_node->getBranches()[i]->getGameState().getGameAction().getMove().getEndingCoordinate();
 
 		_node_wins.push_back(m_root_node->getBranches()[i]->getWins());
 		_node_visits.push_back(m_root_node->getBranches()[i]->getVisits());
 
-		_node_action_col.push_back(_c);
-		_node_action_row.push_back(_r);
+		_node_action_end_coordinate.push_back(_end);
+		_node_action_start_coordinate.push_back(_start);
+
+        if (m_root_node->getBranches()[i]->getGameState().getGameAction().getPlayerMarker() == _ai_marker)
+            _moves.push_back(m_root_node->getBranches()[i]->getGameState().getGameAction().getMove());
 
 	}
 
+    std::reverse(_moves.begin(), _moves.end());
+
     m_global_blackboard->editValue<std::vector<int>>("AINodeWins", _node_wins);
     m_global_blackboard->editValue<std::vector<int>>("AINodeVisits", _node_visits);
-    m_global_blackboard->editValue<std::vector<int>>("AINodeRow", _node_action_row);
-    m_global_blackboard->editValue<std::vector<int>>("AINodeCol", _node_action_col);
+    m_global_blackboard->editValue<std::vector<std::pair<int, int>>>("AINodeStartCoordinate", _node_action_start_coordinate);
+    m_global_blackboard->editValue<std::vector<std::pair<int, int>>>("AINodeEndCoordinate", _node_action_end_coordinate);
+    m_global_blackboard->editValue<std::vector<OnitamaMove>>("AIMoves", _moves);
 
     delete m_root_node;
 }
