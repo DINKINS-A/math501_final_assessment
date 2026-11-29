@@ -22,13 +22,13 @@ public:
     ~GameController();
 
     //Initialization
-    void Init();
+    void init();
 
     //Events and Game Loop
-    void update(float dt);
+    int update(float dt);
     void handleKeyPress(); // TODO see how to interface with godot
     void handleMousePress();
-    void makeMove(size_t row, size_t col, int move);
+    void makeMove(int start_row, int start_col, int end_row, int end_col, int move);
 
     // Game Status
     void startGame();
@@ -57,7 +57,7 @@ private:
     const BOARD_SQUARE_STATE player_marker = BOARD_SQUARE_STATE::P1_KING;
 
     // Status & Tracking
-    TurnState m_turn_tate;
+    TurnState m_turn_state;
     BOARD_SQUARE_STATE m_marker_turn = BOARD_SQUARE_STATE::P1_KING;
 
     // AI
