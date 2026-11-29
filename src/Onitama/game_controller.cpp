@@ -22,6 +22,23 @@ void GameController::_bind_methods() {
     ClassDB::bind_method(D_METHOD("makeMove", "start_row", "start_col", "end_row", "end_col", "move"), &GameController::makeMove);
     ClassDB::bind_method(D_METHOD("getBoardState"), &GameController::getBoardState);
     ClassDB::bind_method(D_METHOD("isGameRunning"), &GameController::isGameRunning);
+    ClassDB::bind_method(D_METHOD("startGame"), &GameController::startGame);
+    ClassDB::bind_method(D_METHOD("nextTurn"), &GameController::nextTurn);
+    ClassDB::bind_method(D_METHOD("aiTurn"), &GameController::aiTurn);
+    ClassDB::bind_method(D_METHOD("getTurnState"), &GameController::getTurnState);
+    ClassDB::bind_method(D_METHOD("getTurnMarker"), &GameController::getTurnMarker);
+
+    BIND_ENUM_CONSTANT(BoardSquareState::ILLEGAL);
+    BIND_ENUM_CONSTANT(BoardSquareState::NONE);
+    BIND_ENUM_CONSTANT(BoardSquareState::P1_KING);
+    BIND_ENUM_CONSTANT(BoardSquareState::P1_PAWN);
+    BIND_ENUM_CONSTANT(BoardSquareState::P2_KING);
+    BIND_ENUM_CONSTANT(BoardSquareState::P2_PAWN);
+
+    BIND_ENUM_CONSTANT(TurnState::AI_TAKING_TURN);
+    BIND_ENUM_CONSTANT(TurnState::END_TURN);
+    BIND_ENUM_CONSTANT(TurnState::SETUP);
+    BIND_ENUM_CONSTANT(TurnState::WAITING);
 }
 
 //Initialization
@@ -63,7 +80,7 @@ void GameController::handleMousePress() {
     if (!m_game_running)
         return;
     // TODO don't automatically progress human player's turn
-    std::set<OnitamaMove> legal_moves = m_main_game_state.getLegalMoves(m_marker_turn);
+    std::set<OnitamaMove> legal_moves = m_main_game_state.getLegalMoves(m_turn_marker);
     size_t random_move = rand() % legal_moves.size();
     auto it = legal_moves.begin();
     for (size_t index = 0; index < random_move; ++index)
@@ -84,17 +101,18 @@ void GameController::makeMove(int start_row, int start_col, int end_row, int end
     std::pair<int, int> start = std::pair<int, int>(start_row, start_col);
     std::pair<int, int> end(end_row, end_col);
     OnitamaMove newMove(start, end, move);
-    m_main_game_state.setAndApplyAction(GameAction(newMove, m_marker_turn));
+    m_main_game_state.setAndApplyAction(GameAction(newMove, m_turn_marker));
 }
 
 // Game Status
 void GameController::startGame() {
     m_game_running = true;
 
-    if (m_marker_turn == ai_marker)
+    if (m_turn_marker == ai_marker)
         m_turn_state = TurnState::AI_TAKING_TURN;
-    else if (m_marker_turn == player_marker)
+    else if (m_turn_marker == player_marker)
         m_turn_state = TurnState::WAITING;
+
 }
 
 /*
@@ -125,15 +143,14 @@ void GameController::setupGame() {
 
     if (_starter == StartingPlayer::AI)
     {
-        m_marker_turn = ai_marker;
+        m_turn_marker = ai_marker;
    
     }
     else  if (_starter == StartingPlayer::HUMAN)
     {
-        m_marker_turn = player_marker;
+        m_turn_marker = player_marker;
  
     }
-
     m_turn_state = SETUP;
 }
 
@@ -143,15 +160,17 @@ bool GameController::isGameRunning() {
 
 // Game Status
 void GameController::nextTurn() {
+
     updateBlackboardState();
 
     bool winner = checkWin();
 
     if (!winner) {
-        m_marker_turn = getOppositeMarker(m_marker_turn);
+        m_turn_marker = getOppositeMarker(m_turn_marker);
 
-        if (m_marker_turn == ai_marker)
+        if (m_turn_marker == ai_marker) {
             m_turn_state = TurnState::AI_TAKING_TURN;
+        }
         else
             m_turn_state = TurnState::WAITING;
     }
@@ -163,7 +182,7 @@ void GameController::aiTurn() {
 }
 
 bool GameController::isValidMove(size_t row, size_t col) {
-    return m_main_game_state.getGameBoard().isLegalMoveForPlayer(row, col, m_marker_turn);
+    return m_main_game_state.getGameBoard().isLegalMoveForPlayer(row, col, m_turn_marker);
 }
 
 void GameController::updateBlackboardState() {
@@ -184,13 +203,13 @@ void GameController::initGame() {
 }
 
 // Gets and Checks
-BOARD_SQUARE_STATE GameController::getOppositeMarker(BOARD_SQUARE_STATE marker) {
+BoardSquareState GameController::getOppositeMarker(BoardSquareState marker) {
     if (marker != P1_KING && marker != P2_KING) return NONE;
     return marker == P1_KING ? P2_KING : P1_KING;
 }
 
 bool GameController::checkWin() {
-    BOARD_SQUARE_STATE winner = m_main_game_state.checkWin();
+    BoardSquareState winner = m_main_game_state.checkWin();
      if (winner != NONE)
         stopGame();
     return winner != NONE;
@@ -198,9 +217,17 @@ bool GameController::checkWin() {
 
 Array GameController::getBoardState() const {
     Array board_state {};
-    for (BOARD_SQUARE_STATE& square_state: m_main_game_state.getGameBoard().getBoardState())
+    for (BoardSquareState& square_state: m_main_game_state.getGameBoard().getBoardState())
         board_state.append(square_state);
     return board_state;
+}
+
+TurnState GameController::getTurnState() const {
+    return m_turn_state;
+}
+
+BoardSquareState GameController::getTurnMarker() const {
+    return m_turn_marker;
 }
 
 // AI Initialization

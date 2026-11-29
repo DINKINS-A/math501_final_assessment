@@ -50,11 +50,11 @@ int OnitamaNode::getVisits() const {
     return m_visits;
 }
 
-BOARD_SQUARE_STATE OnitamaNode::getActivePlayer() const {
+BoardSquareState OnitamaNode::getActivePlayer() const {
     return m_active_player;
 }
 
-void OnitamaNode::setActivePlayer(BOARD_SQUARE_STATE active_player) {
+void OnitamaNode::setActivePlayer(BoardSquareState active_player) {
     m_active_player = active_player;
 }
 
@@ -79,12 +79,18 @@ OnitamaNode* OnitamaNode::select() {
 
     // UCT based selection
     // Assume the branch with the hightest UCT is at the end of the list
+    OnitamaNode* selected_branch = m_branches.back();
+    float highest_uct_score = calculateUCT(selected_branch);
     // Find the branch with the highest UCT
-    int randomBranch = rand() % m_branches.size();
-    OnitamaNode* seleceted_branch = m_branches[randomBranch];
+    for (auto branch_it = m_branches.begin(); branch_it != m_branches.end(); ++branch_it) {
+        float current_child_uct_score = calculateUCT(*branch_it);
+        if (current_child_uct_score > highest_uct_score) {
+            highest_uct_score = current_child_uct_score;
+            selected_branch = *branch_it;
+        }
+    }
 
-
-    return seleceted_branch->select();
+    return selected_branch->select();
 }
 
 /*
@@ -110,7 +116,7 @@ OnitamaNode* OnitamaNode::expand() {
         auto move = m_available_moves.extract(set_iterator);
 
         // flip the marker to the other player
-        BOARD_SQUARE_STATE next_turn = getOppositeMove(m_active_player);
+        BoardSquareState next_turn = getOppositeMove(m_active_player);
         child_node->setActivePlayer(next_turn);
 
         // create the new world state
@@ -135,29 +141,40 @@ OnitamaNode* OnitamaNode::expand() {
  * Simulate - will perform this Simulate step of the MCTS algorithm
  * will play random moves until a end state is found, and set the simulationWinner
  */
-void OnitamaNode::simulate(BOARD_SQUARE_STATE player_turn) {
-    if (AIRandom_Global::getInstance()->GetRandom01() >= 0.5f)
-        m_simulation_winner = P1_KING;
-    else
-        m_simulation_winner = P2_KING;
+void OnitamaNode::simulate(BoardSquareState starting_turn) {
 
-    // Make copy of Game State
-    // Set active player
     // If game state has current winner:
-    //     SET simulation winner
-    //     RETURN
+    if (m_world_state.checkWin()) {
+        // SET simulation winner
+        m_simulation_winner = m_active_player;
+        // RETURN
+        return;
+    }
+
+        // Make copy of Game State
+    GameState game_state_copy = m_world_state;
+    // Set active player
+    m_active_player = starting_turn;
 
     // WHILE game state NOT has winner:
-    //     Get all possible Moves
-    //     Randomly select one possible move
-    //     Apply Move to Game State
-    //     Clear possible moves
-    //     use CheckWin() see game state has a current winner
-    //     IF game state has current winner:
-    //         SET simulation_winner
-    //     RETURN
-    //     ELSE
-    //         Set active plyaer for next turn
+    while(game_state_copy.checkWin() == NONE){
+        //     Get all possible Moves
+        std::set<OnitamaMove> possible_moves = game_state_copy.getLegalMoves(m_active_player);
+        //     Randomly select one possible move
+        size_t selected_move = AIRandom_Global::getInstance()->GetRandomValue(float(possible_moves.size()));
+        auto set_iterator = possible_moves.begin();
+        std::advance(set_iterator, selected_move);
+        //     Apply Move to Game State
+        game_state_copy.setAndApplyAction(GameAction(*set_iterator, m_active_player));
+        //     Clear possible moves
+        //     use CheckWin() see game state has a current winner
+        if (game_state_copy.checkWin()) {
+            m_simulation_winner = m_active_player;
+            return;
+        }
+        else
+            m_active_player = getOppositeMove(m_active_player);
+    }
 }
 
 void OnitamaNode::backPropagate(int reward) {
@@ -220,7 +237,7 @@ void OnitamaNode::calculateResult() {
     // 0 if NONE
     // -1 if player
 
-    BOARD_SQUARE_STATE ai_marker = (BOARD_SQUARE_STATE)AIBlackboard_GlobalOnitama::getInstance()->getValue<int>("AIMarker");
+    BoardSquareState ai_marker = (BoardSquareState)AIBlackboard_GlobalOnitama::getInstance()->getValue<int>("AIMarker");
     if (m_simulation_winner == ai_marker)
         backPropagate(1);
     else
@@ -253,16 +270,16 @@ void OnitamaNode::generatePossibleMoves() {
         m_is_end_state = true;
 }
 
-BOARD_SQUARE_STATE OnitamaNode::getOppositeMove(BOARD_SQUARE_STATE player_marker) const {
+BoardSquareState OnitamaNode::getOppositeMove(BoardSquareState player_marker) const {
     // Flip to the other player
-if (player_marker == BOARD_SQUARE_STATE::P1_KING)
+if (player_marker == BoardSquareState::P1_KING)
 {
-	return BOARD_SQUARE_STATE::P2_KING;
+	return BoardSquareState::P2_KING;
 }
-else if (player_marker == BOARD_SQUARE_STATE::P2_KING)
+else if (player_marker == BoardSquareState::P2_KING)
 {
-	return BOARD_SQUARE_STATE::P1_KING;
+	return BoardSquareState::P1_KING;
 }
 else
-	return BOARD_SQUARE_STATE::NONE;
+	return BoardSquareState::NONE;
 }

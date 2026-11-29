@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dwotcr26vj57j"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3rlw1"]
+load_path = "res://.godot/imported/ChessAssets.png-2e5200d31760174b8bf90caf5f4b4c35.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0jmyi"]
+atlas = SubResource("CompressedTexture2D_3rlw1")
+region = Rect2(62, 40, 13, 16)
+
+[node name="BlackPawn" type="TextureButton" unique_id=787929939]
+custom_minimum_size = Vector2(100, 100)
+offset_right = 100.0
+offset_bottom = 100.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_mode = 1
+texture_normal = SubResource("AtlasTexture_0jmyi")
+stretch_mode = 0

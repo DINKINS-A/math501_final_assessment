@@ -2,9 +2,19 @@
 
 [ext_resource type="Script" uid="uid://ufplobh2orua" path="res://main.gd" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://cr58walhd225q" path="res://scripts/game.gd" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://bxefotrokrnhl" path="res://scenes/pieces.tscn" id="3_h2yge"]
 
 [node name="Main" type="Node2D" unique_id=1114462066]
 script = ExtResource("1_ig7tw")
 
-[node name="Game" type="Node" parent="." unique_id=1566712520]
+[node name="Game" type="Node" parent="." unique_id=1566712520 node_paths=PackedStringArray("piece_grid_container")]
 script = ExtResource("2_0xm2m")
+piece_grid_container = NodePath("../Pieces/MarginContainer/GridContainer")
+
+[node name="Pieces" parent="." unique_id=313578199 instance=ExtResource("3_h2yge")]
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1491970129]
+
+[editable path="Pieces"]

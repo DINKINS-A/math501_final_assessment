@@ -21,7 +21,7 @@ void GameState::setAndApplyAction(GameAction newAction){
     m_action = newAction;
 
     // update the board
-    BOARD_SQUARE_STATE piece_to_move = m_game_board.getBoardSquare(newAction.getMove().getStartingCoordinate().first, newAction.getMove().getStartingCoordinate().second);
+    BoardSquareState piece_to_move = m_game_board.getBoardSquare(newAction.getMove().getStartingCoordinate().first, newAction.getMove().getStartingCoordinate().second);
     m_game_board.setBoardSquare(newAction.getMove().getEndingCoordinate().first, newAction.getMove().getEndingCoordinate().second, piece_to_move);
     m_game_board.setBoardSquare(newAction.getMove().getStartingCoordinate().first, newAction.getMove().getStartingCoordinate().second, NONE);
 
@@ -29,7 +29,7 @@ void GameState::setAndApplyAction(GameAction newAction){
     // get the extra move card
     MOVE_CARD extra_card = m_game_board.getExtraMoveCard();
     // get the active player from the newAction
-    BOARD_SQUARE_STATE active_player = newAction.getPlayerMarker();
+    BoardSquareState active_player = newAction.getPlayerMarker();
     // get the played moved from the newAction
     OnitamaMove move = newAction.getMove();
     // check which player it is
@@ -47,7 +47,7 @@ void GameState::setAndApplyAction(GameAction newAction){
 }
 
 // status checking
-std::set<OnitamaMove> GameState::getLegalMoves(BOARD_SQUARE_STATE active_player){
+std::set<OnitamaMove> GameState::getLegalMoves(BoardSquareState active_player){
     std::set<OnitamaMove> legal_moves{};
     std::set<MOVE_CARD> active_player_moves = active_player == P1_KING ? m_game_board.getPlayerOneMoves() : m_game_board.getPlayerTwoMoves();
     std::vector<std::pair<int, int>> active_player_piece_coordinates = m_game_board.getActivePlayerPieceCoordinates(active_player);
@@ -82,13 +82,13 @@ std::set<OnitamaMove> GameState::getLegalMoves(BOARD_SQUARE_STATE active_player)
     return legal_moves;
 }
 
-BOARD_SQUARE_STATE GameState::checkWin(){
+BoardSquareState GameState::checkWin(){
     // Way of the stone - One king on the board
     int king_count = 2;
-    BOARD_SQUARE_STATE king = NONE;
+    BoardSquareState king = NONE;
     for (size_t row = 0; row < m_game_board.BOARD_HEIGHT; ++row)
         for (size_t col = 0; col < m_game_board.BOARD_WIDTH; ++col) {
-            BOARD_SQUARE_STATE square = m_game_board.getBoardSquare(row, col);
+            BoardSquareState square = m_game_board.getBoardSquare(row, col);
             if (square == P1_KING) {
                 king = square;
                 king_count--;

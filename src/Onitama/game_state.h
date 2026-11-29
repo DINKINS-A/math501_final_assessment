@@ -22,8 +22,8 @@ public:
     void setAndApplyAction(GameAction newAction);
 
     // status checking
-    std::set<OnitamaMove> getLegalMoves(BOARD_SQUARE_STATE active_player);
-    BOARD_SQUARE_STATE checkWin();
+    std::set<OnitamaMove> getLegalMoves(BoardSquareState active_player);
+    BoardSquareState checkWin();
 
     // helper
     std::vector<std::pair<int, int>> mirrorTargetCoordinates(std::vector<std::pair<int, int>> coordinates) const;

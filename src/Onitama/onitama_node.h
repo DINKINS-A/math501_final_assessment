@@ -18,12 +18,12 @@ private:
 
     std::vector<OnitamaNode*> m_branches;
     OnitamaNode *m_parent;
-    BOARD_SQUARE_STATE m_simulation_winner;
+    BoardSquareState m_simulation_winner;
 
     // status tracking
     GameState m_world_state; // game state of this node
     bool m_is_end_state; //if the game has resulted in a win
-    BOARD_SQUARE_STATE m_active_player; // the player who acted to create this state
+    BoardSquareState m_active_player; // the player who acted to create this state
     // status
     //Using set to eliminate identical moves
     // represents a container full of moves: from a start coordinate to an end coordinate
@@ -44,15 +44,15 @@ public:
     std::vector<OnitamaNode*> getBranches() const;
     int getWins() const;
     int getVisits() const;
-    BOARD_SQUARE_STATE getActivePlayer() const;
-    void setActivePlayer(BOARD_SQUARE_STATE active_player);
+    BoardSquareState getActivePlayer() const;
+    void setActivePlayer(BoardSquareState active_player);
     void setParent(OnitamaNode* parent);
-    BOARD_SQUARE_STATE getOppositeMove(BOARD_SQUARE_STATE player_marker) const;
+    BoardSquareState getOppositeMove(BoardSquareState player_marker) const;
 
     // MCTS steps
     OnitamaNode* select();
     OnitamaNode* expand();
-    void simulate(BOARD_SQUARE_STATE player_turn);
+    void simulate(BoardSquareState player_turn);
     void backPropagate(int reward);
 
     // tree functions
