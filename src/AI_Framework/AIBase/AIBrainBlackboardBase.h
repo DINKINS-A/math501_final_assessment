@@ -103,12 +103,16 @@ protected:
 	std::map<std::string, std::string>& GetMap(std::string*) { return datamapStr; }
 	std::map<std::string, AIMath_Global::Vector2f>& GetMap(AIMath_Global::Vector2f*) { return datamapVec2f; }
 	std::map<std::string, std::vector<int>>& GetMap(std::vector<int>*) { return datamapIntVec; }
+	std::map<std::string, std::pair<int, int>>& GetMap(std::pair<int, int>*) {return datamapIntPair; }
+	std::map<std::string, std::vector<std::pair<int, int>>>& GetMap(std::vector<std::pair<int, int>>*) { return datamapIntPairVec; }
 
 	std::map<std::string, float> datamapFloat;
 	std::map<std::string, AIMath_Global::Vector2f> datamapVec2f;
 	std::map<std::string, std::vector<int> > datamapIntVec;
 	std::map<std::string, std::string > datamapStr;
 	std::map<std::string, int> datamapInt;
+	std::map<std::string, std::pair<int, int>> datamapIntPair;
+	std::map<std::string, std::vector<std::pair<int, int>>> datamapIntPairVec;
 
 	//back pointer to the actor that the blackboard data releates to
 	AIActorBase* actorContext = nullptr;
