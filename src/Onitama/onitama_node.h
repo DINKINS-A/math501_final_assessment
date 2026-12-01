@@ -27,7 +27,7 @@ private:
     // status
     //Using set to eliminate identical moves
     // represents a container full of moves: from a start coordinate to an end coordinate
-    std::set<OnitamaMove> m_available_moves; // unexplored branches
+    std::vector<OnitamaMove> m_available_moves; // unexplored branches
 
     OnitamaNode* resolveUCTSelectionTie(std::vector <OnitamaNode*> select_nodes) const;
     float calculateUCT(OnitamaNode* node);

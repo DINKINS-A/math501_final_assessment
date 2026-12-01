@@ -22,7 +22,7 @@ public:
     void setAndApplyAction(GameAction newAction);
 
     // status checking
-    std::set<OnitamaMove> getLegalMoves(BoardSquareState active_player);
+    std::vector<OnitamaMove> getLegalMoves(BoardSquareState active_player);
     BoardSquareState checkWin();
 
     // helper

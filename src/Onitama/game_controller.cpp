@@ -83,7 +83,7 @@ void GameController::handleMousePress() {
     if (!m_game_running)
         return;
     // TODO don't automatically progress human player's turn
-    std::set<OnitamaMove> legal_moves = m_main_game_state.getLegalMoves(m_turn_marker);
+    std::vector<OnitamaMove> legal_moves = m_main_game_state.getLegalMoves(m_turn_marker);
     size_t random_move = rand() % legal_moves.size();
     auto it = legal_moves.begin();
     for (size_t index = 0; index < random_move; ++index)
