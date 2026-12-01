@@ -47,8 +47,8 @@ void GameState::setAndApplyAction(GameAction newAction){
 }
 
 // status checking
-std::set<OnitamaMove> GameState::getLegalMoves(BoardSquareState active_player){
-    std::set<OnitamaMove> legal_moves{};
+std::vector<OnitamaMove> GameState::getLegalMoves(BoardSquareState active_player){
+    std::vector<OnitamaMove> legal_moves{};
     std::set<MOVE_CARD> active_player_moves = active_player == P1_KING ? m_game_board.getPlayerOneMoves() : m_game_board.getPlayerTwoMoves();
     std::vector<std::pair<int, int>> active_player_piece_coordinates = m_game_board.getActivePlayerPieceCoordinates(active_player);
     // for each of the two moves in the active player's move pool
@@ -62,16 +62,13 @@ std::set<OnitamaMove> GameState::getLegalMoves(BoardSquareState active_player){
                 for (std::pair<int, int>& target_coordinate: target_coordinates) {
                     std::pair<int, int> end_coordinate {piece_coordinate.first + target_coordinate.first,
                                                         piece_coordinate.second + target_coordinate.second};
-                    OnitamaMove potential_move {piece_coordinate, end_coordinate, move};
-                    if (legal_moves.contains(potential_move)) break;
                     // get the legality of the move
                     legal = m_game_board.isLegalMoveForPlayer(end_coordinate.first,
                                                              end_coordinate.second,
                                                              active_player);
                     // add it to the set of legal moves if its legal
                     if (legal) {
-                        legal_moves.insert(potential_move);
-                        break;
+                        legal_moves.push_back(OnitamaMove(piece_coordinate, end_coordinate, move));
                     }
                     
                 }
