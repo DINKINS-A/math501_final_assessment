@@ -84,6 +84,9 @@ private:
     Array getBoardState() const;
     TurnState getTurnState() const;
     BoardSquareState getTurnMarker() const;
+    Array getPlayerOneMoves() const;
+    Array getPlayerTwoMoves() const;
+    int getExtraMoveCard() const;
 
     StartingPlayer startingPlayer = StartingPlayer::RANDOM;
 
