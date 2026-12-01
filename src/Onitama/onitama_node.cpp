@@ -104,8 +104,8 @@ OnitamaNode* OnitamaNode::expand() {
     } else {
         // pick a random move from the legal unexplored ones
         size_t random_move = rand() % m_available_moves.size();
-        auto set_iterator = m_available_moves.begin();
-        std::advance(set_iterator, random_move);
+        auto iterator = m_available_moves.begin();
+        std::advance(iterator, random_move);
 
         // create a new child node
         OnitamaNode* child_node = new OnitamaNode();
@@ -113,7 +113,7 @@ OnitamaNode* OnitamaNode::expand() {
 
         // delete the selected move from vector
         // Check if move is empty
-        auto move = m_available_moves.extract(set_iterator);
+        auto move = m_available_moves.erase(iterator);
 
         // flip the marker to the other player
         BoardSquareState next_turn = getOppositeMove(m_active_player);
@@ -123,7 +123,7 @@ OnitamaNode* OnitamaNode::expand() {
         GameState new_world_state;
         //copy the game board
         new_world_state.setGameBoard(this->getGameState().getGameBoard());
-        GameAction new_action(move.value(), next_turn);
+        GameAction new_action(*move, next_turn);
 
         // apply the move to the board and set the child's state
         new_world_state.setAndApplyAction(new_action);
@@ -159,7 +159,7 @@ void OnitamaNode::simulate(BoardSquareState starting_turn) {
     // WHILE game state NOT has winner:
     while(game_state_copy.checkWin() == NONE){
         //     Get all possible Moves
-        std::set<OnitamaMove> possible_moves = game_state_copy.getLegalMoves(m_active_player);
+        std::vector<OnitamaMove> possible_moves = game_state_copy.getLegalMoves(m_active_player);
         //     Randomly select one possible move
         size_t selected_move = AIRandom_Global::getInstance()->GetRandomValue(float(possible_moves.size()));
         auto set_iterator = possible_moves.begin();
