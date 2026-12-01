@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://d342ee10rwpfw"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nfkbm"]
+load_path = "res://.godot/imported/ChessAssets.png-2e5200d31760174b8bf90caf5f4b4c35.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7uvsk"]
+atlas = SubResource("CompressedTexture2D_nfkbm")
+region = Rect2(16, 80, 16, 16)
+
+[node name="EmptySquare" type="TextureRect" unique_id=1020531003]
+custom_minimum_size = Vector2(25, 25)
+texture = SubResource("AtlasTexture_7uvsk")
