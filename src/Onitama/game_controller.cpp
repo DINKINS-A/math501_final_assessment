@@ -27,6 +27,9 @@ void GameController::_bind_methods() {
     ClassDB::bind_method(D_METHOD("aiTurn"), &GameController::aiTurn);
     ClassDB::bind_method(D_METHOD("getTurnState"), &GameController::getTurnState);
     ClassDB::bind_method(D_METHOD("getTurnMarker"), &GameController::getTurnMarker);
+    ClassDB::bind_method(D_METHOD("getPlayerOneMoves"), &GameController::getPlayerOneMoves);
+    ClassDB::bind_method(D_METHOD("getPlayerTwoMoves"), &GameController::getPlayerTwoMoves);
+    ClassDB::bind_method(D_METHOD("getExtraMoveCard"), &GameController::getExtraMoveCard);
 
     BIND_ENUM_CONSTANT(BoardSquareState::ILLEGAL);
     BIND_ENUM_CONSTANT(BoardSquareState::NONE);
@@ -228,6 +231,24 @@ TurnState GameController::getTurnState() const {
 
 BoardSquareState GameController::getTurnMarker() const {
     return m_turn_marker;
+}
+
+Array GameController::getPlayerOneMoves() const {
+    Array player_one_moves{};
+    for (auto& move: m_main_game_state.getGameBoard().getPlayerOneMoves())
+        player_one_moves.push_back(move);
+    return player_one_moves;
+}
+
+Array GameController::getPlayerTwoMoves() const {
+    Array player_two_moves{};
+    for (auto& move: m_main_game_state.getGameBoard().getPlayerTwoMoves())
+        player_two_moves.push_back(move);
+    return player_two_moves;
+}
+
+int GameController::getExtraMoveCard() const {
+    return m_main_game_state.getGameBoard().getExtraMoveCard();
 }
 
 // AI Initialization

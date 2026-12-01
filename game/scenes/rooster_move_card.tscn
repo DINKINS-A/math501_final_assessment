@@ -1,0 +1,165 @@
+[gd_scene format=3 uid="uid://b44k4y1t8ygr4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_0jmyi"]
+font_size = 30
+
+[node name="RoosterMoveCard" type="MarginContainer" unique_id=692643395]
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -77.5
+offset_right = 77.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HFlowContainer" type="VFlowContainer" parent="." unique_id=180245664]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="CardTitle" type="Label" parent="HFlowContainer" unique_id=1733996313]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Rooster"
+label_settings = SubResource("LabelSettings_0jmyi")
+uppercase = true
+
+[node name="MarginContainer" type="MarginContainer" parent="HFlowContainer" unique_id=1754999377]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="AvailableMoves" type="GridContainer" parent="HFlowContainer/MarginContainer" unique_id=146398829]
+layout_mode = 2
+columns = 5
+
+[node name="TextureRect" type="ColorRect" parent="HFlowContainer/MarginContainer/AvailableMoves" unique_id=492903971]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+color = Color(0.87058824, 0.8, 0.6862745, 1)
+
+[node name="TextureRect2" type="ColorRect" parent="HFlowContainer/MarginContainer/AvailableMoves" unique_id=1023659378]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+color = Color(0.87058824, 0.8, 0.6862745, 1)
+
+[node name="TextureRect3" type="ColorRect" parent="HFlowContainer/MarginContainer/AvailableMoves" unique_id=813910616]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+color = Color(0.87058824, 0.8, 0.6862745, 1)
+
+[node name="TextureRect4" type="ColorRect" parent="HFlowContainer/MarginContainer/AvailableMoves" unique_id=1310834041]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+color = Color(0.87058824, 0.8, 0.6862745, 1)
+
+[node name="TextureRect5" type="ColorRect" parent="HFlowContainer/MarginContainer/AvailableMoves" unique_id=2144674819]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+color = Color(0.87058824, 0.8, 0.6862745, 1)
+
+[node name="TextureRect6" type="ColorRect" parent="HFlowContainer/MarginContainer/AvailableMoves" unique_id=1614649731]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+color = Color(0.87058824, 0.8, 0.6862745, 1)
+
+[node name="TextureRect7" type="ColorRect" parent="HFlowContainer/MarginContainer/AvailableMoves" unique_id=1182503777]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+color = Color(0.87058824, 0.8, 0.6862745, 1)
+
+[node name="TextureRect8" type="ColorRect" parent="HFlowContainer/MarginContainer/AvailableMoves" unique_id=452164763]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+color = Color(0.87058824, 0.8, 0.6862745, 1)
+
+[node name="TextureRect9" type="ColorRect" parent="HFlowContainer/MarginContainer/AvailableMoves" unique_id=521228833]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+color = Color(0.99215686, 0.43529412, 0.4862745, 1)
+
+[node name="TextureRect10" type="ColorRect" parent="HFlowContainer/MarginContainer/AvailableMoves" unique_id=944919738]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+color = Color(0.87058824, 0.8, 0.6862745, 1)
+
+[node name="TextureRect11" type="ColorRect" parent="HFlowContainer/MarginContainer/AvailableMoves" unique_id=1005307484]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+color = Color(0.87058824, 0.8, 0.6862745, 1)
+
+[node name="TextureRect12" type="ColorRect" parent="HFlowContainer/MarginContainer/AvailableMoves" unique_id=1558176338]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+color = Color(0.99215686, 0.43529412, 0.4862745, 1)
+
+[node name="TextureRect13" type="ColorRect" parent="HFlowContainer/MarginContainer/AvailableMoves" unique_id=924413729]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect14" type="ColorRect" parent="HFlowContainer/MarginContainer/AvailableMoves" unique_id=89332357]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+color = Color(0.99215686, 0.43529412, 0.4862745, 1)
+
+[node name="TextureRect15" type="ColorRect" parent="HFlowContainer/MarginContainer/AvailableMoves" unique_id=1877698997]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+color = Color(0.87058824, 0.8, 0.6862745, 1)
+
+[node name="TextureRect16" type="ColorRect" parent="HFlowContainer/MarginContainer/AvailableMoves" unique_id=735602190]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+color = Color(0.87058824, 0.8, 0.6862745, 1)
+
+[node name="TextureRect17" type="ColorRect" parent="HFlowContainer/MarginContainer/AvailableMoves" unique_id=532882490]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+color = Color(0.99215686, 0.43529412, 0.4862745, 1)
+
+[node name="TextureRect18" type="ColorRect" parent="HFlowContainer/MarginContainer/AvailableMoves" unique_id=464240694]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+color = Color(0.87058824, 0.8, 0.6862745, 1)
+
+[node name="TextureRect19" type="ColorRect" parent="HFlowContainer/MarginContainer/AvailableMoves" unique_id=1302167820]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+color = Color(0.87058824, 0.8, 0.6862745, 1)
+
+[node name="TextureRect20" type="ColorRect" parent="HFlowContainer/MarginContainer/AvailableMoves" unique_id=1456869757]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+color = Color(0.87058824, 0.8, 0.6862745, 1)
+
+[node name="TextureRect21" type="ColorRect" parent="HFlowContainer/MarginContainer/AvailableMoves" unique_id=1821017734]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+color = Color(0.87058824, 0.8, 0.6862745, 1)
+
+[node name="TextureRect22" type="ColorRect" parent="HFlowContainer/MarginContainer/AvailableMoves" unique_id=1506030656]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+color = Color(0.87058824, 0.8, 0.6862745, 1)
+
+[node name="TextureRect23" type="ColorRect" parent="HFlowContainer/MarginContainer/AvailableMoves" unique_id=998807986]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+color = Color(0.87058824, 0.8, 0.6862745, 1)
+
+[node name="TextureRect24" type="ColorRect" parent="HFlowContainer/MarginContainer/AvailableMoves" unique_id=186177206]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+color = Color(0.87058824, 0.8, 0.6862745, 1)
+
+[node name="TextureRect25" type="ColorRect" parent="HFlowContainer/MarginContainer/AvailableMoves" unique_id=1790605187]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+color = Color(0.87058824, 0.8, 0.6862745, 1)
