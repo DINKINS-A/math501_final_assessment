@@ -36,5 +36,7 @@ bool OnitamaMove::operator==(const OnitamaMove& rhs) const {
 }
 
 bool OnitamaMove::operator<(const OnitamaMove& rhs) const {
-    return m_move_card < rhs.m_move_card;
+    return m_start_coordinate < rhs.m_start_coordinate &&
+           m_end_coordinate < rhs.m_end_coordinate &&
+           m_move_card < rhs.m_move_card;
 }

@@ -61,7 +61,7 @@ void MCTS_Reasoner::Think() {
     actorBlackboard->EditValue<int>("SelectedMove", int(best_action.getMove().getMoveCard()));
 
     // track data for output
-    std::set<OnitamaMove> _available_moves = _main_state.getLegalMoves(highest_ranking_child->getActivePlayer());
+    std::vector<OnitamaMove> _available_moves = _main_state.getLegalMoves(highest_ranking_child->getActivePlayer());
     std::vector <int> _node_visits;
     std::vector <int> _node_wins;
     std::vector <std::pair<int, int>> _node_action_start_coordinate;
