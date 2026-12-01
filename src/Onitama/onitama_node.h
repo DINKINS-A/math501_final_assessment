@@ -14,7 +14,7 @@ private:
     // MCTS Node data
     int m_wins; // the number of times won
     int m_visits; // the number of time visiited;
-    static constexpr float m_exploration_constant = 2.0f; //Exploration parameter
+    static constexpr float m_exploration_constant = 0.2f; //Exploration parameter
 
     std::vector<OnitamaNode*> m_branches;
     OnitamaNode *m_parent;

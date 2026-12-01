@@ -253,8 +253,7 @@ OnitamaNode* OnitamaNode::resolveUCTSelectionTie(std::vector <OnitamaNode*> sele
 * Calculate the Upper Confidence Bounds for a child of 'this' node
 */
 float OnitamaNode::calculateUCT(OnitamaNode* node) {
-    //TODO change this to use correct formula
-    return node->m_wins / node->m_visits + m_exploration_constant * (sqrt(log(m_visits) / node->m_visits));
+    return node->m_wins / node->m_visits + (m_exploration_constant * (sqrt(log(m_visits) / node->m_visits)));
 }
 
 void OnitamaNode::generatePossibleMoves() {
