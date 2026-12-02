@@ -41,7 +41,7 @@ private:
 public:
     static constexpr size_t BOARD_WIDTH = 5;
     static constexpr size_t BOARD_HEIGHT = 5;
-    static constexpr size_t MOVE_COUNT = 16;
+    static constexpr int MOVE_COUNT = 16;
 
     GameBoard();
     GameBoard(const GameBoard& copy);

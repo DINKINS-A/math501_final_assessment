@@ -12,8 +12,8 @@ class OnitamaNode {
 
 private:
     // MCTS Node data
-    int m_wins; // the number of times won
-    int m_visits; // the number of time visiited;
+    float m_wins; // the number of times won
+    float m_visits; // the number of time visiited;
     static constexpr float m_exploration_constant = 0.2f; //Exploration parameter
 
     std::vector<OnitamaNode*> m_branches;
@@ -52,7 +52,7 @@ public:
     // MCTS steps
     OnitamaNode* select();
     OnitamaNode* expand();
-    void simulate(BoardSquareState player_turn);
+    void simulate(BoardSquareState starting_turn);
     void backPropagate(int reward);
 
     // tree functions
