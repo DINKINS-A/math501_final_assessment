@@ -108,17 +108,15 @@ OnitamaNode* OnitamaNode::expand() {
         return NULL;
     } else {
         // pick a random move from the legal unexplored ones
-        size_t random_move = rand() % m_available_moves.size();
-        auto iterator = m_available_moves.begin();
-        std::advance(iterator, random_move);
-
+        size_t random_move = AIRandom_Global::getInstance()->GetRandomValue(int(m_available_moves.size()));
         // create a new child node
         OnitamaNode* child_node = new OnitamaNode();
         child_node->setParent(this);
 
         // delete the selected move from vector
         // Check if move is empty
-        auto move = m_available_moves.erase(iterator);
+        OnitamaMove move = m_available_moves.at(random_move);
+        m_available_moves.erase(m_available_moves.begin() + random_move);
 
         // flip the marker to the other player
         BoardSquareState next_turn = getOppositeMove(m_active_player);
@@ -128,7 +126,7 @@ OnitamaNode* OnitamaNode::expand() {
         GameState new_world_state;
         //copy the game board
         new_world_state.setGameBoard(this->getGameState().getGameBoard());
-        GameAction new_action(*move, next_turn);
+        GameAction new_action(move, next_turn);
 
         // apply the move to the board and set the child's state
         new_world_state.setAndApplyAction(new_action);
@@ -167,7 +165,7 @@ void OnitamaNode::simulate(BoardSquareState starting_turn) {
         //     Get all possible Moves
         std::vector<OnitamaMove> possible_moves = game_state_copy.getLegalMoves(active_player);
         //     Randomly select one possible move
-        size_t selected_move = AIRandom_Global::getInstance()->GetRandomValue(float(possible_moves.size()));
+        size_t selected_move = AIRandom_Global::getInstance()->GetRandomValue(int(possible_moves.size()));
         auto set_iterator = possible_moves.begin();
         std::advance(set_iterator, selected_move);
         //     Apply Move to Game State
@@ -203,6 +201,11 @@ OnitamaNode* OnitamaNode::findHighestRankingChild() {
 
     if (m_branches.empty())
         return NULL;
+
+    BoardSquareState _ai_marker = (BoardSquareState)AIBlackboard_GlobalOnitama::getInstance()->getValue<int>("AIMarker");
+    for (auto& child: m_branches)
+        if (child->m_simulation_winner == _ai_marker && child->isEndState())
+            return child;
     
     size_t max_child_index = m_branches.size() - 1;
     float max_win_rate = m_branches[max_child_index]->m_wins / m_branches[max_child_index]->m_visits;
@@ -252,7 +255,7 @@ void OnitamaNode::calculateResult() {
 
 OnitamaNode* OnitamaNode::resolveUCTSelectionTie(std::vector <OnitamaNode*> select_nodes) const {
     //TODO review this
-    return select_nodes[size_t(AIRandom_Global::getInstance()->GetRandomValue((select_nodes.size() - 1.0f)))];
+    return select_nodes[size_t(AIRandom_Global::getInstance()->GetRandomValue(int(select_nodes.size())))];
 }
 
 /*

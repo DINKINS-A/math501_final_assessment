@@ -52,7 +52,7 @@ public:
     // MCTS steps
     OnitamaNode* select();
     OnitamaNode* expand();
-    void simulate(BoardSquareState player_turn);
+    void simulate(BoardSquareState starting_turn);
     void backPropagate(int reward);
 
     // tree functions
