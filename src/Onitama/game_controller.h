@@ -47,7 +47,7 @@ protected:
 
 private:
     // constants
-    const int MAX_RUNS = 100000;
+    const int MAX_RUNS = 50000;
 
     // status
     bool m_game_running;

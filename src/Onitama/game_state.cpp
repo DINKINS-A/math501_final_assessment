@@ -18,6 +18,7 @@ void GameState::setGameBoard(const GameBoard& board) {
 
 // Changes state of game
 void GameState::setAndApplyAction(GameAction newAction){
+
     m_action = newAction;
 
     // update the board
@@ -28,12 +29,11 @@ void GameState::setAndApplyAction(GameAction newAction){
     // update the moves
     // get the extra move card
     MOVE_CARD extra_card = m_game_board.getExtraMoveCard();
-    // get the active player from the newAction
-    BoardSquareState active_player = newAction.getPlayerMarker();
     // get the played moved from the newAction
     OnitamaMove move = newAction.getMove();
-    // check which player it is
-    std::set<MOVE_CARD> active_player_moves = active_player == P1_KING? m_game_board.getPlayerOneMoves() : m_game_board.getPlayerTwoMoves();
+    BoardSquareState active_player = newAction.getPlayerMarker();
+    // check which player made this move and get their set of moves
+    std::set<MOVE_CARD> active_player_moves = active_player == P1_KING ? m_game_board.getPlayerOneMoves() : m_game_board.getPlayerTwoMoves();
     //swap the played move with the extra move
     auto move_card_iterator = active_player_moves.find(move.getMoveCard());
     active_player_moves.erase(move_card_iterator);
