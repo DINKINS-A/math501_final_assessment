@@ -36,7 +36,7 @@ GameBoard::GameBoard() {
     // Select 5 moves for this game
     std::set<MOVE_CARD> moves = std::set<MOVE_CARD>();
     while (moves.size() < 5) {
-        MOVE_CARD selected_move = MOVE_CARD(AIRandom_Global::getInstance()->GetRandomValue((float)MOVE_COUNT));
+        MOVE_CARD selected_move = MOVE_CARD(AIRandom_Global::getInstance()->GetRandomValue(MOVE_COUNT));
         if (!moves.contains(selected_move)) {
             moves.insert(selected_move);
 
