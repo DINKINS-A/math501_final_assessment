@@ -79,18 +79,23 @@ OnitamaNode* OnitamaNode::select() {
 
     // UCT based selection
     // Assume the branch with the hightest UCT is at the end of the list
-    OnitamaNode* selected_branch = m_branches.back();
-    float highest_uct_score = calculateUCT(selected_branch);
-    // Find the branch with the highest UCT
-    for (auto branch_it = m_branches.begin(); branch_it != m_branches.end(); ++branch_it) {
+    std::vector<OnitamaNode*> children_with_highest_uct{m_branches.back()};
+    float highest_uct_score = calculateUCT(children_with_highest_uct[children_with_highest_uct.size() - 1]);
+    // Find the branches with the highest UCT
+    for (auto branch_it = m_branches.begin(); branch_it != --m_branches.end(); ++branch_it) {
         float current_child_uct_score = calculateUCT(*branch_it);
         if (current_child_uct_score > highest_uct_score) {
             highest_uct_score = current_child_uct_score;
-            selected_branch = *branch_it;
+            children_with_highest_uct.clear();
+            children_with_highest_uct.push_back(*branch_it);
+        } else if (current_child_uct_score == highest_uct_score) {
+            children_with_highest_uct.push_back(*branch_it);
         }
     }
 
-    return selected_branch->select();
+    //TODO: size should always be greater than zero, check this
+
+    return children_with_highest_uct.size() == 1 ? children_with_highest_uct[children_with_highest_uct.size() - 1]->select() : resolveUCTSelectionTie(children_with_highest_uct)->select();
 }
 
 /*
@@ -144,36 +149,37 @@ OnitamaNode* OnitamaNode::expand() {
 void OnitamaNode::simulate(BoardSquareState starting_turn) {
 
     // If game state has current winner:
-    if (m_world_state.checkWin()) {
+    if (m_world_state.checkWin() != NONE) {
         // SET simulation winner
-        m_simulation_winner = m_active_player;
+        m_simulation_winner = m_world_state.checkWin();
         // RETURN
         return;
     }
 
         // Make copy of Game State
     GameState game_state_copy = m_world_state;
+    
     // Set active player
-    m_active_player = starting_turn;
+    BoardSquareState active_player = starting_turn;
 
     // WHILE game state NOT has winner:
     while(game_state_copy.checkWin() == NONE){
         //     Get all possible Moves
-        std::vector<OnitamaMove> possible_moves = game_state_copy.getLegalMoves(m_active_player);
+        std::vector<OnitamaMove> possible_moves = game_state_copy.getLegalMoves(active_player);
         //     Randomly select one possible move
         size_t selected_move = AIRandom_Global::getInstance()->GetRandomValue(float(possible_moves.size()));
         auto set_iterator = possible_moves.begin();
         std::advance(set_iterator, selected_move);
         //     Apply Move to Game State
-        game_state_copy.setAndApplyAction(GameAction(*set_iterator, m_active_player));
+        game_state_copy.setAndApplyAction(GameAction(*set_iterator, active_player));
         //     Clear possible moves
         //     use CheckWin() see game state has a current winner
-        if (game_state_copy.checkWin()) {
-            m_simulation_winner = m_active_player;
+        if (game_state_copy.checkWin() != NONE) {
+            m_simulation_winner = active_player;
             return;
         }
         else
-            m_active_player = getOppositeMove(m_active_player);
+            active_player = getOppositeMove(active_player);
     }
 }
 
@@ -195,15 +201,15 @@ void OnitamaNode::backPropagate(int reward) {
 */
 OnitamaNode* OnitamaNode::findHighestRankingChild() {
 
-    if (m_branches.size() == 0)
+    if (m_branches.empty())
         return NULL;
     
-    float max_win_rate = 0.f;
-    size_t max_child_index = 0;
+    size_t max_child_index = m_branches.size() - 1;
+    float max_win_rate = m_branches[max_child_index]->m_wins / m_branches[max_child_index]->m_visits;
 
-    for (size_t index = 1; index < m_branches.size(); ++index) {
+    for (size_t index = 0; index < m_branches.size() - 1; ++index) {
 
-        float win_rate = float(m_branches[index]->m_wins / m_branches[index]->m_visits);
+        float win_rate = m_branches[index]->m_wins / m_branches[index]->m_visits;
 
         if (win_rate > max_win_rate) {
             max_child_index = index;
