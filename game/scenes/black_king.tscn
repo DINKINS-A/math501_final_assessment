@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bdvnk6ns7twbo"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_o2lrq"]
+load_path = "res://.godot/imported/ChessAssets.png-2e5200d31760174b8bf90caf5f4b4c35.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g4v7s"]
+atlas = SubResource("CompressedTexture2D_o2lrq")
+region = Rect2(92, 81, 13, 23)
+
+[node name="BlackKing" type="TextureButton" unique_id=1743367560]
+custom_minimum_size = Vector2(100, 100)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1180.0
+offset_bottom = -1180.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = SubResource("AtlasTexture_g4v7s")
+stretch_mode = 0

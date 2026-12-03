@@ -13,8 +13,8 @@ enum MoveCard { INVALID = -1, TIGER, CRAB, MONKEY, CRANE, DRAGON, ELEPHANT, MANT
 # Preload scenes
 var white_pawn_scene: PackedScene = preload("res://scenes/white_pawn.tscn");
 var black_pawn_scene: PackedScene = preload("res://scenes/black_pawn.tscn");
-var white_queen_scene: PackedScene = preload("res://scenes/white_queen.tscn");
-var black_queen_scene: PackedScene = preload("res://scenes/black_queen.tscn");
+var white_king_scene: PackedScene = preload("res://scenes/white_king.tscn");
+var black_king_scene: PackedScene = preload("res://scenes/black_king.tscn");
 var blank_scene: PackedScene = preload("res://scenes/blank.tscn");
 
 var tiger_move_card_scene: PackedScene = preload("res://scenes/tiger_move_card.tscn");
@@ -178,11 +178,11 @@ func render_board():
 			BoardSquareState.P1_PAWN:
 				piece_grid_container.add_child(white_pawn_scene.instantiate())
 			BoardSquareState.P1_KING:
-				piece_grid_container.add_child(white_queen_scene.instantiate())
+				piece_grid_container.add_child(white_king_scene.instantiate())
 			BoardSquareState.P2_PAWN:
 				piece_grid_container.add_child(black_pawn_scene.instantiate())
 			BoardSquareState.P2_KING:
-				piece_grid_container.add_child(black_queen_scene.instantiate())
+				piece_grid_container.add_child(black_king_scene.instantiate())
 			_:
 				piece_grid_container.add_child(blank_scene.instantiate())
 	
