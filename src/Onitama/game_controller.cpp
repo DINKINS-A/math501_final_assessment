@@ -15,7 +15,8 @@ GameController::~GameController() {
 }
 
 void GameController::_bind_methods() {
-    ClassDB::bind_method(D_METHOD("init"), &GameController::init);
+    ClassDB::bind_method(D_METHOD("init", "max_iterations", "exploration_constant", "sufficiency_threshold"
+                                  "heuristic_enabled", "sufficiency_threshold_enabled"), &GameController::init);
     ClassDB::bind_method(D_METHOD("setupGame"), &GameController::setupGame);
     ClassDB::bind_method(D_METHOD("update"), &GameController::update);
     ClassDB::bind_method(D_METHOD("handleMousePress"), &GameController::handleMousePress);

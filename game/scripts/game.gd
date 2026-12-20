@@ -50,8 +50,10 @@ const player_marker = BoardSquareState.P1_KING;
 @onready var start_button = $"../VFlowContainer/StartButton"
 @onready var st_toggle_button = $"../VFlowContainer/STEnalbled"
 @onready var heuristic_toggle_button = $"../VFlowContainer/HeuristicEnabled"
+@onready var logging_toggle_button = $"../VFlowContainer/LoggingEnabled"
 
 var game_controller: GameController;
+var logger: OnitamaLogger;
 var turn_state: TurnState;
 var take_next_turn: bool = true;
 var turn_delay;
@@ -65,7 +67,9 @@ var ai_wins = 0;
 var random_wins = 0;
 var st_enabled = false;
 var heuristic_enabled = false;
+var logging_enabled = false;
 var is_experiment_running = false
+var experiment_number = 0;
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -77,6 +81,8 @@ func _ready() -> void:
 	max_iterations = iterations_spinbox.value
 	initGame()
 	simulation_status_label.text = print_simulation_status()
+	
+	logger = OnitamaLogger.new()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -106,18 +112,28 @@ func _process(delta: float) -> void:
 			elif turn_state == TurnState.AI_TAKING_TURN:
 				game_controller.aiTurn()
 		elif (trial_count >= trials):
+			# experiment is complete, reset
 			simulation_status_label.text = print_simulation_status()
 			is_experiment_running = false
 			toggle_ui_enabled()
+			experiment_number += 1
+
 		elif (game_controller.getWinner() == BoardSquareState.P1_KING):
 			random_wins += 1
+			if (logging_enabled):
+				if (trial_count == 0):
+					logger.logResultsHeader(experiment_number)
+				logger.logResultsData(experiment_number, trial_count, false);
 			trial_count += 1
 			if (trial_count < trials):
 				initGame()
-			
 			simulation_status_label.text = print_simulation_status()
 		elif (game_controller.getWinner() == BoardSquareState.P2_KING):
 			ai_wins += 1
+			if (logging_enabled):
+				if (trial_count == 0):
+					logger.logResultsHeader(experiment_number)
+				logger.logResultsData(experiment_number, trial_count, true);
 			trial_count += 1
 			if (trial_count < trials):
 				initGame()
@@ -262,10 +278,10 @@ func toggle_ui_enabled():
 	start_button.disabled = !start_button.disabled;
 	st_toggle_button.disabled = !st_toggle_button.disabled;
 	heuristic_toggle_button.disabled = !heuristic_toggle_button.disabled;
+	logging_toggle_button.disabled = !logging_toggle_button.disabled;
 	exploration_constant_spinbox.editable = !exploration_constant_spinbox.editable;
 	sufficienty_threshold_spinbox.editable = !sufficienty_threshold_spinbox.editable;
 	iterations_spinbox.editable = !iterations_spinbox.editable;
-	
 
 func _on_turn_timer_spinbox_value_changed(value: float) -> void:
 	turn_delay = value
@@ -286,3 +302,6 @@ func _on_heuristic_enabled_toggled(toggled_on: bool) -> void:
 	heuristic_enabled = toggled_on
 	if (!game_controller.isGameRunning()):
 		initGame()
+
+func _on_logging_enabled_toggled(toggled_on: bool) -> void:
+	logging_enabled = toggled_on;
