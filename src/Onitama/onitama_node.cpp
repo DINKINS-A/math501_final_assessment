@@ -70,6 +70,14 @@ void OnitamaNode::setSufficiencyThreshold(float new_value) {
     m_sufficiency_threshold = new_value;
 }
 
+void OnitamaNode::enableHeuristic(bool value) {
+    m_heuristic_enabled = value;
+}
+
+void OnitamaNode::enableSufficiencyThreshold(bool value) {
+    m_sufficiency_threshold_enabled = value;
+}
+
 // MCTS steps
 
 /*
@@ -217,10 +225,12 @@ OnitamaNode* OnitamaNode::findHighestRankingChild() {
     if (m_branches.empty())
         return NULL;
 
-    BoardSquareState _ai_marker = (BoardSquareState)AIBlackboard_GlobalOnitama::getInstance()->getValue<int>("AIMarker");
-    for (auto& child: m_branches)
-        if (child->m_simulation_winner == _ai_marker && child->isEndState())
-            return child;
+    if (m_heuristic_enabled) {
+        BoardSquareState _ai_marker = (BoardSquareState)AIBlackboard_GlobalOnitama::getInstance()->getValue<int>("AIMarker");
+        for (auto& child: m_branches)
+            if (child->m_simulation_winner == _ai_marker && child->isEndState()) 
+                return child;
+    }
     
     size_t max_child_index = m_branches.size() - 1;
     float max_win_rate = m_branches[max_child_index]->m_wins / m_branches[max_child_index]->m_visits;
@@ -277,7 +287,14 @@ OnitamaNode* OnitamaNode::resolveUCTSelectionTie(std::vector <OnitamaNode*> sele
 * Calculate the Upper Confidence Bounds for a child of 'this' node
 */
 float OnitamaNode::calculateUCT(OnitamaNode* node) {
-    return node->m_wins / node->m_visits + (m_exploration_constant * (sqrt(log(m_visits) / node->m_visits)));
+    float expected_return = node->m_wins / node->m_visits;
+    // Traditional MCTS
+     if (!m_sufficiency_threshold_enabled)
+        return expected_return + (m_exploration_constant * (sqrt(log(m_visits) / node->m_visits)));
+    // MCTS w/ ST
+    return expected_return > m_sufficiency_threshold ?
+        expected_return :
+        expected_return + (m_exploration_constant * (sqrt(log(m_visits) / node->m_visits)));
 }
 
 void OnitamaNode::generatePossibleMoves() {

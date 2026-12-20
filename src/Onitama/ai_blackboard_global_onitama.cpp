@@ -14,6 +14,10 @@ AIBlackboard_GlobalOnitama* AIBlackboard_GlobalOnitama::getInstance() {
     return m_instance;
 }
 
+std::map<std::string, bool>& AIBlackboard_GlobalOnitama::getMap(bool*) {
+    return m_datamap_bool;
+}
+
 std::map<std::string, float>& AIBlackboard_GlobalOnitama::getMap(float*) { 
     return m_datamap_float; 
 }

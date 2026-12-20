@@ -14,7 +14,8 @@ void MCTS_Reasoner::Think() {
     m_root_node = new OnitamaNode();
     m_root_node->setExplorationConstant(m_global_blackboard->getValue<float>("ExplorationConstant"));
     m_root_node->setSufficiencyThreshold(m_global_blackboard->getValue<float>("SufficiencyThreshold"));
-
+    m_root_node->enableHeuristic(m_global_blackboard->getValue<bool>("HeuristicEnabled"));
+    m_root_node->enableSufficiencyThreshold(m_global_blackboard->getValue<bool>("SufficiencyThresholdEnabled"));
     //update blackboard for status tracking
     GameState _main_state = m_global_blackboard->getValue<GameState>("GameState");
     BoardSquareState _player_marker = (BoardSquareState)m_global_blackboard->getValue<int>("PlayerMarker");

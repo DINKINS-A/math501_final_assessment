@@ -76,9 +76,9 @@ grow_vertical = 2
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
-offset_left = -2.0
+offset_left = -26.0
 offset_top = -480.0
-offset_right = 162.0
+offset_right = 221.0
 offset_bottom = -480.0
 grow_vertical = 2
 alignment = 1
@@ -147,6 +147,14 @@ step = 0.1
 value = 2.0
 update_on_text_changed = true
 
+[node name="HeuristicEnabled" type="CheckButton" parent="VFlowContainer" unique_id=1177636509]
+layout_mode = 2
+text = "Use Heuristic"
+
+[node name="STEnalbled" type="CheckButton" parent="VFlowContainer" unique_id=2009616152]
+layout_mode = 2
+text = "Use Sufficiency Threshold"
+
 [node name="StartButton" type="Button" parent="VFlowContainer" unique_id=263141722]
 layout_mode = 2
 text = "START"
@@ -179,6 +187,8 @@ text = "AI: MCTS"
 
 [connection signal="value_changed" from="VFlowContainer/TrialsSpinbox" to="Game" method="_on_trials_spinbox_value_changed"]
 [connection signal="value_changed" from="VFlowContainer/TurnTimerSpinbox" to="Game" method="_on_turn_timer_spinbox_value_changed"]
+[connection signal="toggled" from="VFlowContainer/HeuristicEnabled" to="Game" method="_on_heuristic_enabled_toggled"]
+[connection signal="toggled" from="VFlowContainer/STEnalbled" to="Game" method="_on_st_enalbled_toggled"]
 [connection signal="pressed" from="VFlowContainer/StartButton" to="Game" method="_on_start_button_pressed"]
 
 [editable path="Pieces"]

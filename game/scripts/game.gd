@@ -48,6 +48,8 @@ const player_marker = BoardSquareState.P1_KING;
 @onready var turn_timer_spinbox = $"../VFlowContainer/TurnTimerSpinbox"
 @onready var sufficienty_threshold_spinbox = $"../VFlowContainer/SufficiencyThresholdSpinbox"
 @onready var start_button = $"../VFlowContainer/StartButton"
+@onready var st_toggle_button = $"../VFlowContainer/STEnalbled"
+@onready var heuristic_toggle_button = $"../VFlowContainer/HeuristicEnabled"
 
 var game_controller: GameController;
 var turn_state: TurnState;
@@ -61,6 +63,8 @@ var max_iterations;
 var trial_count = 0
 var ai_wins = 0;
 var random_wins = 0;
+var st_enabled = false;
+var heuristic_enabled = false;
 var is_experiment_running = false
 
 # Called when the node enters the scene tree for the first time.
@@ -104,7 +108,7 @@ func _process(delta: float) -> void:
 		elif (trial_count >= trials):
 			simulation_status_label.text = print_simulation_status()
 			is_experiment_running = false
-			start_button.disabled = false
+			toggle_ui_enabled()
 		elif (game_controller.getWinner() == BoardSquareState.P1_KING):
 			random_wins += 1
 			trial_count += 1
@@ -125,7 +129,7 @@ func _input(event: InputEvent) -> void:
 
 func initGame():
 	game_controller = GameController.new();
-	game_controller.init(max_iterations, exploration_constant, sufficiency_threshold);
+	game_controller.init(max_iterations, exploration_constant, sufficiency_threshold, heuristic_enabled, st_enabled);
 	render_board()
 	game_controller.setupGame();
 	turn_state = game_controller.getTurnState()
@@ -250,15 +254,21 @@ func render_board():
 	extra_move_card.add_child(get_move_card(game_controller.getExtraMoveCard()).instantiate())
 
 func _on_start_button_pressed() -> void:
-	resetExperiment()
-	is_experiment_running = true
-	start_button.disabled = true
-	
+	resetExperiment();
+	is_experiment_running = true;
+	toggle_ui_enabled()
 
+func toggle_ui_enabled():
+	start_button.disabled = !start_button.disabled;
+	st_toggle_button.disabled = !st_toggle_button.disabled;
+	heuristic_toggle_button.disabled = !heuristic_toggle_button.disabled;
+	exploration_constant_spinbox.editable = !exploration_constant_spinbox.editable;
+	sufficienty_threshold_spinbox.editable = !sufficienty_threshold_spinbox.editable;
+	iterations_spinbox.editable = !iterations_spinbox.editable;
+	
 
 func _on_turn_timer_spinbox_value_changed(value: float) -> void:
 	turn_delay = value
-
 
 func _on_trials_spinbox_value_changed(value: float) -> void:
 	if (!is_experiment_running):
@@ -266,3 +276,13 @@ func _on_trials_spinbox_value_changed(value: float) -> void:
 		ai_wins = 0
 		trials = value
 		simulation_status_label.text = print_simulation_status()
+
+func _on_st_enalbled_toggled(toggled_on: bool) -> void:
+	st_enabled = toggled_on
+	if (!game_controller.isGameRunning()):
+		initGame()
+
+func _on_heuristic_enabled_toggled(toggled_on: bool) -> void:
+	heuristic_enabled = toggled_on
+	if (!game_controller.isGameRunning()):
+		initGame()

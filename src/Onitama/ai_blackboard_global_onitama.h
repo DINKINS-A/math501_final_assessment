@@ -16,6 +16,7 @@ protected:
     }
 
     // allowed map types are defined below
+    std::map<std::string, bool>& getMap(bool*);
     std::map<std::string, float>& getMap(float*);
     std::map<std::string, std::vector<int>>& getMap(std::vector<int>*);
     std::map<std::string, std::string>& getMap(std::string*); 
@@ -26,6 +27,7 @@ protected:
     std::map<std::string, std::vector<std::pair<int, int>>>& getMap(std::vector<std::pair<int, int>>*);
     std::map<std::string, std::vector<OnitamaMove>>& getMap(std::vector<OnitamaMove>*);
 
+    std::map<std::string, bool> m_datamap_bool;
     std::map<std::string, float> m_datamap_float;
     std::map<std::string, AIMath_Global::Vector2f> m_datamap_vec2f;
     std::map<std::string, std::vector<int> > m_datamap_int_vec;

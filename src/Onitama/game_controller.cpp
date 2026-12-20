@@ -46,10 +46,12 @@ void GameController::_bind_methods() {
 }
 
 //Initialization
-void GameController::init(int max_iterations, float exploration_constant, float sufficiency_threshold) {
+void GameController::init(int max_iterations, float exploration_constant, float sufficiency_threshold,  bool heuristic_enabled, bool sufficiency_threshold_enabled) {
     m_max_iterations = max_iterations;
     m_exploration_constant = exploration_constant;
     m_sufficiency_threshold = sufficiency_threshold;
+    m_use_heuristic = heuristic_enabled;
+    m_use_sufficiency_threshold = sufficiency_threshold_enabled;
     initAI();
     initGame();
 }
@@ -146,6 +148,8 @@ void GameController::setupGame() {
     m_global_blackboard->addNewValue<int>("MaxRuns", m_max_iterations);
     m_global_blackboard->addNewValue<float>("ExplorationConstant", m_exploration_constant);
     m_global_blackboard->addNewValue<float>("SufficiencyThreshold", m_sufficiency_threshold);
+    m_global_blackboard->addNewValue<bool>("HeuristicEnabled", m_use_heuristic);
+    m_global_blackboard->addNewValue<bool>("SufficiencyThresholdEnabled", m_use_sufficiency_threshold);
     updateBlackboardState();
 
     StartingPlayer _starter = startingPlayer;

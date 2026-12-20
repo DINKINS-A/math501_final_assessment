@@ -16,6 +16,8 @@ private:
     float m_visits; // the number of time visiited;
     float m_exploration_constant = 2.f;
     float m_sufficiency_threshold = 0.6f;
+    bool m_heuristic_enabled = false;
+    bool m_sufficiency_threshold_enabled = false;
 
     std::vector<OnitamaNode*> m_branches;
     OnitamaNode *m_parent;
@@ -47,6 +49,8 @@ public:
     int getVisits() const;
     void setExplorationConstant(float new_value);
     void setSufficiencyThreshold(float new_value);
+    void enableHeuristic(bool);
+    void enableSufficiencyThreshold(bool);
     BoardSquareState getActivePlayer() const;
     void setActivePlayer(BoardSquareState active_player);
     void setParent(OnitamaNode* parent);

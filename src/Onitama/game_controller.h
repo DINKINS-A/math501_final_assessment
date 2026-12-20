@@ -28,7 +28,7 @@ public:
     ~GameController();
 
     //Initialization
-    void init(int max_iterations, float exploration_constant, float sufficiency_threshold);
+    void init(int max_iterations, float exploration_constant, float sufficiency_threshold, bool heuristic_enabled, bool sufficiency_threshold_enabled);
 
     //Events and Game Loop
     int update(float dt);
@@ -53,6 +53,8 @@ private:
     int m_max_iterations = 50000;
     float m_exploration_constant = 2.0f;
     float m_sufficiency_threshold = 0.6f;
+    bool m_use_heuristic = false;
+    bool m_use_sufficiency_threshold = false;
 
     // status
     bool m_game_running;
