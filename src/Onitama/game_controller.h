@@ -35,12 +35,15 @@ public:
     void handleKeyPress(); // TODO see how to interface with godot
     void handleMousePress();
     void makeMove(int start_row, int start_col, int end_row, int end_col, int move);
+    void pass();
 
     // Game Status
     void startGame();
     void setupGame();
     
     bool isGameRunning();
+
+    BoardSquareState getWinner();
 
 protected:
     static void _bind_methods();
@@ -87,6 +90,8 @@ private:
     Array getPlayerOneMoves() const;
     Array getPlayerTwoMoves() const;
     int getExtraMoveCard() const;
+    Array GetMoveStartCoord() const;
+    Array GetMoveEndCoord() const;
 
     StartingPlayer startingPlayer = StartingPlayer::RANDOM;
 

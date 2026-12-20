@@ -1,6 +1,7 @@
 #pragma once
 
 #include "game_board.h"
+#include "../AI_Framework/Global/AIRandom_Global.h"
 #include <vector>
 
 /*

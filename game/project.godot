@@ -10,15 +10,18 @@ config_version=5
 
 [application]
 
-config/name="godot cpp template"
+config/name="OnitamaMCTS"
 run/main_scene="uid://didpfqa11i68r"
-config/features=PackedStringArray("4.7", "Forward Plus")
+config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
 [display]
 
 window/size/viewport_width=1280
 window/size/viewport_height=1280
+window/size/resizable=false
+window/size/minimize_disabled=true
+window/size/maximize_disabled=true
 
 [rendering]
 

@@ -41,59 +41,98 @@ const player_marker = BoardSquareState.P1_KING;
 @onready var player_one_moves =  $"../PlayerOneCards"
 @onready var player_two_moves = $"../PlayerTwoCards"
 @onready var extra_move_card = $"../ExtraMoveCardContainer"
+@onready var simulation_status_label = $"../VFlowContainer/SimulationStatus"
+@onready var trials_spinbox = $"../VFlowContainer/TrialsSpinbox"
+@onready var exploration_constant_spinbox = $"../VFlowContainer/ECSpinbox"
+@onready var iterations_spinbox = $"../VFlowContainer/IterationsSpinbox"
+@onready var turn_timer_spinbox = $"../VFlowContainer/TurnTimerSpinbox"
+@onready var sufficienty_threshold_spinbox = $"../VFlowContainer/SufficiencyThresholdSpinbox"
+@onready var start_button = $"../VFlowContainer/StartButton"
 
 var game_controller: GameController;
 var turn_state: TurnState;
 var take_next_turn: bool = true;
-var turn_delay = 2.5
+var turn_delay;
 var start_time;
+var trials = 0;
+var exploration_constant;
+var sufficiency_threshold;
+var max_itereations;
+var trial_count = 0
+var ai_wins = 0;
+var random_wins = 0;
+var is_experiment_running = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	simulation_status_label.text = print_simulation_status()
+	turn_delay = turn_timer_spinbox.value
+	trials = trials_spinbox.value
+	exploration_constant = exploration_constant_spinbox.value
+	sufficiency_threshold = sufficienty_threshold_spinbox.value
+	max_itereations = iterations_spinbox.value
+	initGame()
+	simulation_status_label.text = print_simulation_status()
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if (is_experiment_running):
+		turn_state = game_controller.getTurnState()
+		
+		if turn_state == TurnState.SETUP:
+			var end_time = Time.get_unix_time_from_system()
+			if end_time - start_time < turn_delay:
+				return
+			game_controller.startGame()
+			
+		turn_state = game_controller.getTurnState()
+		if game_controller.isGameRunning():
+			## Add a small delay to allow actions to be seen
+			if turn_state == TurnState.WAITING:
+				game_controller.handleMousePress()
+			elif turn_state == TurnState.END_TURN:
+				var end_time = Time.get_unix_time_from_system()
+				if end_time - start_time < turn_delay:
+					return
+				game_controller.nextTurn()
+				if game_controller.getTurnMarker() == ai_marker:
+					start_time = Time.get_unix_time_from_system()
+				render_board()
+				start_time = Time.get_unix_time_from_system()
+			elif turn_state == TurnState.AI_TAKING_TURN:
+				game_controller.aiTurn()
+		elif (trial_count >= trials):
+			simulation_status_label.text = print_simulation_status()
+			is_experiment_running = false
+			start_button.disabled = false
+			ai_wins = 0
+			random_wins = 0
+			trial_count = 0
+		elif (game_controller.getWinner() == BoardSquareState.P1_KING):
+			random_wins += 1
+			trial_count += 1
+			if (trial_count < trials):
+				initGame()
+			
+			simulation_status_label.text = print_simulation_status()
+		elif (game_controller.getWinner() == BoardSquareState.P2_KING):
+			ai_wins += 1
+			trial_count += 1
+			if (trial_count < trials):
+				initGame()
+			simulation_status_label.text = print_simulation_status()
+
+func _input(event: InputEvent) -> void:
+	#TODO Allow human input
+	pass
+
+func initGame():
 	game_controller = GameController.new();
 	game_controller.init();
 	render_board()
 	game_controller.setupGame();
 	turn_state = game_controller.getTurnState()
 	start_time = Time.get_unix_time_from_system()
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	turn_state = game_controller.getTurnState()
-	if turn_state == TurnState.SETUP:
-		var end_time = Time.get_unix_time_from_system()
-		if end_time - start_time < turn_delay:
-			return
-		game_controller.startGame()
-		
-
-	if game_controller.isGameRunning():
-		## Add a small delay to allow actions to be seen
-		if turn_state == TurnState.END_TURN:
-			var end_time = Time.get_unix_time_from_system()
-			if end_time - start_time < turn_delay:
-				return
-			game_controller.nextTurn()
-			if game_controller.getTurnMarker() == ai_marker:
-				start_time = Time.get_unix_time_from_system()
-			render_board()
-			start_time = Time.get_unix_time_from_system()
-		elif turn_state == TurnState.AI_TAKING_TURN:
-			var end_time = Time.get_unix_time_from_system()
-			if end_time - start_time < turn_delay:
-				return
-			game_controller.aiTurn()
-			print("\nAI THINKING...\n")
-			start_time = Time.get_unix_time_from_system()
-			
-
-func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton:
-		var cast_event := event as InputEventMouseButton
-		if not cast_event.pressed:
-			print("\nHUMAN MOVE...\n")
-			game_controller.handleMousePress()
 
 func print_board() -> void:
 	print("[")
@@ -106,6 +145,25 @@ func print_board() -> void:
 		printraw(BoardSquareState.keys()[state] + ", ")
 		count+=1
 	print("\n]\n\n")
+
+func print_simulation_status() -> String:
+	return """
+	Trial #: %d
+	AI Wins: %d / %d
+	""" % [trial_count, ai_wins, trials]
+
+func resetExperiment() ->void:
+	if (trial_count >= trials and !game_controller.isGameRunning() and !is_experiment_running):
+		turn_delay = turn_timer_spinbox.value
+		trials = trials_spinbox.value
+		exploration_constant = exploration_constant_spinbox.value
+		sufficiency_threshold = sufficienty_threshold_spinbox.value
+		max_itereations = iterations_spinbox.value
+		ai_wins = 0
+		random_wins = 0
+		trial_count = 0
+		trials = 2
+		initGame()
 
 func clear():
 	for child in piece_grid_container.get_children():
@@ -193,5 +251,19 @@ func render_board():
 		player_two_moves.add_child(get_move_card(card).instantiate())
 	
 	extra_move_card.add_child(get_move_card(game_controller.getExtraMoveCard()).instantiate())
+
+func _on_start_button_pressed() -> void:
+	resetExperiment()
+	is_experiment_running = true
+	start_button.disabled = true
 	
-	
+
+
+func _on_turn_timer_spinbox_value_changed(value: float) -> void:
+	turn_delay = value
+
+
+func _on_trials_spinbox_value_changed(value: float) -> void:
+	if (!is_experiment_running):
+		trials = value
+		simulation_status_label.text = print_simulation_status()

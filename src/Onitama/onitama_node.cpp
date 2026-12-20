@@ -165,11 +165,16 @@ void OnitamaNode::simulate(BoardSquareState starting_turn) {
         //     Get all possible Moves
         std::vector<OnitamaMove> possible_moves = game_state_copy.getLegalMoves(active_player);
         //     Randomly select one possible move
-        size_t selected_move = AIRandom_Global::getInstance()->GetRandomValue(int(possible_moves.size()));
-        auto set_iterator = possible_moves.begin();
-        std::advance(set_iterator, selected_move);
-        //     Apply Move to Game State
-        game_state_copy.setAndApplyAction(GameAction(*set_iterator, active_player));
+        if (possible_moves.size() > 0) {
+            size_t selected_move = AIRandom_Global::getInstance()->GetRandomValue(int(possible_moves.size()));
+            auto set_iterator = possible_moves.begin();
+            std::advance(set_iterator, selected_move);
+            //     Apply Move to Game State
+            game_state_copy.setAndApplyAction(GameAction(*set_iterator, active_player));
+        } else {
+            // make the active player pass the turn
+            game_state_copy.setAndApplyAction(GameAction(OnitamaMove(), active_player));
+        }
         //     Clear possible moves
         //     use CheckWin() see game state has a current winner
         if (game_state_copy.checkWin() != NONE) {
@@ -270,9 +275,9 @@ void OnitamaNode::generatePossibleMoves() {
     //TODO see if you need to use vec container instead of set
     //get the possible moves for the opposite player
     m_available_moves = m_world_state.getLegalMoves(getOppositeMove(m_active_player));
-    // if there are no moves, then this is an end state, set to true
-    if (m_available_moves.size() == 0) // Should never be true?
-        m_is_end_state = true;
+    // if there are no moves, then this player must pass the turn
+    if (m_available_moves.size() == 0)
+        m_available_moves.push_back(OnitamaMove());
     // if someone has one, then this is an end state, set to true
     if (m_world_state.checkWin() != NONE)
         m_is_end_state = true;

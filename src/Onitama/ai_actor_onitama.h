@@ -15,6 +15,7 @@ public:
     void PreTransition() override;//State Transition Functions
 
     void MakeMove(std::pair<int, int> _start, std::pair<int, int> _end, int move);
+    void Pass();
 
     GameController* gameController;
 };

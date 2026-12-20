@@ -60,3 +60,14 @@ void AIActor_Onitama::MakeMove(std::pair<int, int> _start, std::pair<int, int> _
 		gameController->makeMove(_start.first, _start.second, _end.first, _end.second, move);
 	}
 }
+
+void AIActor_Onitama::Pass() {
+	    if (gameController == nullptr)
+	{
+		std::cout << "ERROR - gameController in AIActor_Onitama is null" << std::endl;
+	}
+	else
+	{
+		gameController->pass();
+	}
+}

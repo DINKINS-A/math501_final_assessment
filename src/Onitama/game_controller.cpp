@@ -30,6 +30,7 @@ void GameController::_bind_methods() {
     ClassDB::bind_method(D_METHOD("getPlayerOneMoves"), &GameController::getPlayerOneMoves);
     ClassDB::bind_method(D_METHOD("getPlayerTwoMoves"), &GameController::getPlayerTwoMoves);
     ClassDB::bind_method(D_METHOD("getExtraMoveCard"), &GameController::getExtraMoveCard);
+    ClassDB::bind_method(D_METHOD("getWinner"), &GameController::getWinner);
 
     BIND_ENUM_CONSTANT(BoardSquareState::ILLEGAL);
     BIND_ENUM_CONSTANT(BoardSquareState::NONE);
@@ -84,14 +85,20 @@ void GameController::handleMousePress() {
         return;
     // TODO don't automatically progress human player's turn
     std::vector<OnitamaMove> legal_moves = m_main_game_state.getLegalMoves(m_turn_marker);
-    size_t random_move = AIRandom_Global::getInstance()->GetRandomValue(int(legal_moves.size()));
-    auto it = legal_moves.begin();
-    for (size_t index = 0; index < random_move; ++index)
-        it++;
 
-    auto starting_coordinate = it->getStartingCoordinate();
-    auto ending_coordinate = it->getEndingCoordinate();
-    makeMove(starting_coordinate.first, starting_coordinate.second, ending_coordinate.first, ending_coordinate.second, it->getMoveCard());
+    // pass if there are no legal moves
+    if (legal_moves.size() != 0) {
+        size_t random_move = AIRandom_Global::getInstance()->GetRandomValue(int(legal_moves.size()));
+        auto it = legal_moves.begin();
+        for (size_t index = 0; index < random_move; ++index)
+            it++;
+
+        auto starting_coordinate = it->getStartingCoordinate();
+        auto ending_coordinate = it->getEndingCoordinate();
+        makeMove(starting_coordinate.first, starting_coordinate.second, ending_coordinate.first, ending_coordinate.second, it->getMoveCard());
+    } else {
+        pass();
+    }
             
     progressNextTurn();
 } // TODO see how to interface with godot
@@ -104,6 +111,14 @@ void GameController::makeMove(int start_row, int start_col, int end_row, int end
     std::pair<int, int> start = std::pair<int, int>(start_row, start_col);
     std::pair<int, int> end(end_row, end_col);
     OnitamaMove newMove(start, end, move);
+    m_main_game_state.setAndApplyAction(GameAction(newMove, m_turn_marker));
+}
+
+/*
+ * Invoked when a player has no legal moves. Passes the turn after randomly selecting a move card to discard.
+ */
+void GameController::pass() {
+    OnitamaMove newMove;
     m_main_game_state.setAndApplyAction(GameAction(newMove, m_turn_marker));
 }
 
@@ -216,6 +231,10 @@ bool GameController::checkWin() {
      if (winner != NONE)
         stopGame();
     return winner != NONE;
+}
+
+BoardSquareState GameController::getWinner() {
+    return m_main_game_state.checkWin();
 }
 
 Array GameController::getBoardState() const {

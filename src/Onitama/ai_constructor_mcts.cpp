@@ -25,8 +25,11 @@ void AIConstructor_MCTS::DefineActions()
 		std::pair<int, int> _end = actor->GetBBValue<std::pair<int, int>>("EndCoord");
 		int _move = actor->GetBBValue<int>("SelectedMove");
 		
-
-		actor->MakeMove(_start, _end, _move);
+		// if move is valid
+		if (_move != -1)
+			actor->MakeMove(_start, _end, _move);
+		else
+			actor->Pass();
 
 		return ActionStatus::ACTION_SUCCESS;
 	};
