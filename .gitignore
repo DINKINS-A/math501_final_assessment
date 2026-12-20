@@ -38,6 +38,9 @@ compile_commands.json
 
 # Other stuff
 *.log
+*.obj
+.game/build/
+.bin/
 
 # VSCode
 .vscode/*
