@@ -14,7 +14,8 @@ private:
     // MCTS Node data
     float m_wins; // the number of times won
     float m_visits; // the number of time visiited;
-    static constexpr float m_exploration_constant = 0.2f; //Exploration parameter
+    float m_exploration_constant = 2.f;
+    float m_sufficiency_threshold = 0.6f;
 
     std::vector<OnitamaNode*> m_branches;
     OnitamaNode *m_parent;
@@ -44,6 +45,8 @@ public:
     std::vector<OnitamaNode*> getBranches() const;
     int getWins() const;
     int getVisits() const;
+    void setExplorationConstant(float new_value);
+    void setSufficiencyThreshold(float new_value);
     BoardSquareState getActivePlayer() const;
     void setActivePlayer(BoardSquareState active_player);
     void setParent(OnitamaNode* parent);

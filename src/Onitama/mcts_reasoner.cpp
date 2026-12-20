@@ -12,6 +12,8 @@ bool MCTS_Reasoner::Init(std::string _id, AIBrainBlackboardBase& _context) {
 void MCTS_Reasoner::Think() {
     // create a new MCTS OnitamaNode which will be used to create the tree
     m_root_node = new OnitamaNode();
+    m_root_node->setExplorationConstant(m_global_blackboard->getValue<float>("ExplorationConstant"));
+    m_root_node->setSufficiencyThreshold(m_global_blackboard->getValue<float>("SufficiencyThreshold"));
 
     //update blackboard for status tracking
     GameState _main_state = m_global_blackboard->getValue<GameState>("GameState");

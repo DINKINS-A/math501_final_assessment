@@ -46,7 +46,10 @@ void GameController::_bind_methods() {
 }
 
 //Initialization
-void GameController::init() {
+void GameController::init(int max_iterations, float exploration_constant, float sufficiency_threshold) {
+    m_max_iterations = max_iterations;
+    m_exploration_constant = exploration_constant;
+    m_sufficiency_threshold = sufficiency_threshold;
     initAI();
     initGame();
 }
@@ -140,7 +143,9 @@ void GameController::startGame() {
 void GameController::setupGame() {
     m_global_blackboard->addNewValue<int>("PlayerMarker", player_marker);
     m_global_blackboard->addNewValue<int>("AIMarker", ai_marker);
-    m_global_blackboard->addNewValue<int>("MaxRuns", MAX_RUNS);
+    m_global_blackboard->addNewValue<int>("MaxRuns", m_max_iterations);
+    m_global_blackboard->addNewValue<float>("ExplorationConstant", m_exploration_constant);
+    m_global_blackboard->addNewValue<float>("SufficiencyThreshold", m_sufficiency_threshold);
     updateBlackboardState();
 
     StartingPlayer _starter = startingPlayer;

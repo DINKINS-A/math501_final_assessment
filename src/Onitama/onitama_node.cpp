@@ -62,6 +62,14 @@ void OnitamaNode::setParent(OnitamaNode* parent) {
     m_parent = parent;
 }
 
+void OnitamaNode::setExplorationConstant(float new_value) {
+    m_exploration_constant = new_value;
+}
+
+void OnitamaNode::setSufficiencyThreshold(float new_value) {
+    m_sufficiency_threshold = new_value;
+}
+
 // MCTS steps
 
 /*
@@ -112,6 +120,8 @@ OnitamaNode* OnitamaNode::expand() {
         // create a new child node
         OnitamaNode* child_node = new OnitamaNode();
         child_node->setParent(this);
+        child_node->m_exploration_constant = m_exploration_constant;
+        child_node->m_sufficiency_threshold = m_sufficiency_threshold;
 
         // delete the selected move from vector
         // Check if move is empty

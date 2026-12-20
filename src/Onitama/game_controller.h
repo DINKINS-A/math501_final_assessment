@@ -28,7 +28,7 @@ public:
     ~GameController();
 
     //Initialization
-    void init();
+    void init(int max_iterations, float exploration_constant, float sufficiency_threshold);
 
     //Events and Game Loop
     int update(float dt);
@@ -49,8 +49,10 @@ protected:
     static void _bind_methods();
 
 private:
-    // constants
-    const int MAX_RUNS = 50000;
+    // MCTS Parameters
+    int m_max_iterations = 50000;
+    float m_exploration_constant = 2.0f;
+    float m_sufficiency_threshold = 0.6f;
 
     // status
     bool m_game_running;
