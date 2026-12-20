@@ -1,0 +1,58 @@
+#include "../AI_Framework/Global/AILogger_Global.h"
+#include "onitama_logger.h"
+#include <godot_cpp/core/class_db.hpp>
+
+OnitamaLogger::OnitamaLogger() {
+    m_global_blackboard = AIBlackboard_GlobalOnitama::getInstance();
+    m_global_logger = AILogger_Global::getInstance();
+}
+
+void OnitamaLogger::_bind_methods() {
+    ClassDB::bind_method(D_METHOD("logResultsHeader", "experiment_number"), &OnitamaLogger::logResultsHeader);
+    ClassDB::bind_method(D_METHOD("logResultsData", "experiment_number", "trial_number", "trial_result"), &OnitamaLogger::logResultsData);
+}
+
+void OnitamaLogger::logResultsHeader(int experiment_number) {
+    std::string file_name = m_file_name_prefix + std::to_string(experiment_number) + ".csv";
+    std::ofstream output_file(file_name);
+    if (!output_file.is_open()) {
+        m_global_logger->EnableLogging(true);
+        m_global_logger->LogError("Could not open file: " + file_name);
+        m_global_logger->EnableLogging(false);
+        return;
+    }
+
+    // Gather settings data
+    int max_iterations = m_global_blackboard->getValue<int>("MaxRuns");
+    float exploration_constant = m_global_blackboard->getValue<float>("ExplorationConstant");
+    float sufficiency_threshold = m_global_blackboard->getValue<float>("SufficiencyThreshold");
+    bool heuristic_enabled = m_global_blackboard->getValue<bool>("HeuristicEnabled");
+    bool sufficiency_threshold_enabled = m_global_blackboard->getValue<bool>("SufficiencyThresholdEnabled");
+
+    // Write settings
+    output_file << "EXPERIMENT #: " + std::to_string(experiment_number) + "\n";
+    output_file << "EXPLORATION CONSTANT: " + std::to_string(exploration_constant) + "\n";
+    output_file << "SUFFICIENCY THRESHOLD: " + std::to_string(sufficiency_threshold) + "\n";
+    output_file << "HEURISTIC ENABLED: " + std::to_string(heuristic_enabled) + "\n";
+    output_file << "SUFFICIENCY THRESHOLD ENABLED: " + std::to_string(sufficiency_threshold_enabled) + "\n\n";
+
+    // Write table header
+    output_file << m_table_header;
+    output_file.close();
+}
+
+void OnitamaLogger::logResultsData(int experiment_number, int trial_number, bool trial_result) {
+    std::string file_name = m_file_name_prefix + std::to_string(experiment_number) + ".csv";
+    std::ofstream output_file(file_name, std::ios::app);
+    if (!output_file.is_open()) {
+        m_global_logger->EnableLogging(true);
+        m_global_logger->LogError("Could not open file: " + file_name);
+        m_global_logger->EnableLogging(false);
+        return;
+    }
+
+    // Write data
+    output_file << std::to_string(trial_number) + ", " + std::to_string(trial_result) + "\n";
+
+    output_file.close();
+}
