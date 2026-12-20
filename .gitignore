@@ -41,6 +41,7 @@ compile_commands.json
 *.obj
 .bin/
 .src/Onitama/*.o
+.game/build/
 
 # VSCode
 .vscode/*
