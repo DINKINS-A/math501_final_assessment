@@ -57,7 +57,7 @@ var start_time;
 var trials = 0;
 var exploration_constant;
 var sufficiency_threshold;
-var max_itereations;
+var max_iterations;
 var trial_count = 0
 var ai_wins = 0;
 var random_wins = 0;
@@ -70,7 +70,7 @@ func _ready() -> void:
 	trials = trials_spinbox.value
 	exploration_constant = exploration_constant_spinbox.value
 	sufficiency_threshold = sufficienty_threshold_spinbox.value
-	max_itereations = iterations_spinbox.value
+	max_iterations = iterations_spinbox.value
 	initGame()
 	simulation_status_label.text = print_simulation_status()
 
@@ -105,9 +105,6 @@ func _process(delta: float) -> void:
 			simulation_status_label.text = print_simulation_status()
 			is_experiment_running = false
 			start_button.disabled = false
-			ai_wins = 0
-			random_wins = 0
-			trial_count = 0
 		elif (game_controller.getWinner() == BoardSquareState.P1_KING):
 			random_wins += 1
 			trial_count += 1
@@ -128,7 +125,7 @@ func _input(event: InputEvent) -> void:
 
 func initGame():
 	game_controller = GameController.new();
-	game_controller.init();
+	game_controller.init(max_iterations, exploration_constant, sufficiency_threshold);
 	render_board()
 	game_controller.setupGame();
 	turn_state = game_controller.getTurnState()
@@ -158,12 +155,12 @@ func resetExperiment() ->void:
 		trials = trials_spinbox.value
 		exploration_constant = exploration_constant_spinbox.value
 		sufficiency_threshold = sufficienty_threshold_spinbox.value
-		max_itereations = iterations_spinbox.value
+		max_iterations = iterations_spinbox.value
 		ai_wins = 0
 		random_wins = 0
 		trial_count = 0
-		trials = 2
 		initGame()
+		simulation_status_label.text = print_simulation_status()
 
 func clear():
 	for child in piece_grid_container.get_children():
@@ -265,5 +262,7 @@ func _on_turn_timer_spinbox_value_changed(value: float) -> void:
 
 func _on_trials_spinbox_value_changed(value: float) -> void:
 	if (!is_experiment_running):
+		trial_count = 0
+		ai_wins = 0
 		trials = value
 		simulation_status_label.text = print_simulation_status()
