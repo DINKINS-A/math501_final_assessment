@@ -5,6 +5,19 @@
 OnitamaLogger::OnitamaLogger() {
     m_global_blackboard = AIBlackboard_GlobalOnitama::getInstance();
     m_global_logger = AILogger_Global::getInstance();
+
+    // prepend the time the experiment was logged to the file name
+    auto now = std::chrono::system_clock::now();
+    const std::time_t current_time = std::chrono::system_clock::to_time_t(now);
+
+    m_file_name_prefix = std::ctime(&current_time);
+    // get rid of newline and replace spaces with underscores
+    // replace colons with dashes to make platfrom agnostic
+    m_file_name_prefix = m_file_name_prefix.substr(0, m_file_name_prefix.size()-1);
+    std::replace(m_file_name_prefix.begin(), m_file_name_prefix.end(), ' ', '_');
+    std::replace(m_file_name_prefix.begin(), m_file_name_prefix.end(), ':', '-');
+    m_file_name_prefix += "_onitama_mcts_experiment_result_";
+
 }
 
 void OnitamaLogger::_bind_methods() {
