@@ -14,6 +14,13 @@ AIBlackboard_GlobalOnitama* AIBlackboard_GlobalOnitama::getInstance() {
     return m_instance;
 }
 
+void AIBlackboard_GlobalOnitama::reset() {
+    if (m_instance) {
+        delete m_instance;
+        m_instance = nullptr;
+    }
+}
+
 std::map<std::string, bool>& AIBlackboard_GlobalOnitama::getMap(bool*) {
     return m_datamap_bool;
 }

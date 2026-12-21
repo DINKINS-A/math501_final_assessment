@@ -43,6 +43,7 @@ public:
     AIBlackboard_GlobalOnitama(const AIBlackboard_GlobalOnitama& obj) = delete;
 
     static AIBlackboard_GlobalOnitama* getInstance();
+    static void reset();
 
     template<typename T>
     void addNewValue(std::string name, T data) {

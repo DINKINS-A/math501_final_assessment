@@ -32,6 +32,7 @@ void GameController::_bind_methods() {
     ClassDB::bind_method(D_METHOD("getPlayerTwoMoves"), &GameController::getPlayerTwoMoves);
     ClassDB::bind_method(D_METHOD("getExtraMoveCard"), &GameController::getExtraMoveCard);
     ClassDB::bind_method(D_METHOD("getWinner"), &GameController::getWinner);
+    ClassDB::bind_method(D_METHOD("resetBlackboard"), &GameController::resetBlackboard);
 
     BIND_ENUM_CONSTANT(BoardSquareState::ILLEGAL);
     BIND_ENUM_CONSTANT(BoardSquareState::NONE);
@@ -225,6 +226,10 @@ void GameController::updateBlackboardState() {
 
 void GameController::stopGame() {
     m_game_running = false;
+}
+
+void GameController::resetBlackboard() {
+    m_global_blackboard->reset();
 }
 
 void GameController::progressNextTurn() {

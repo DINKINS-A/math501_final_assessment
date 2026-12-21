@@ -117,7 +117,6 @@ func _process(delta: float) -> void:
 			is_experiment_running = false
 			toggle_ui_enabled()
 			experiment_number += 1
-
 		elif (game_controller.getWinner() == BoardSquareState.P1_KING):
 			random_wins += 1
 			if (logging_enabled):
@@ -125,6 +124,7 @@ func _process(delta: float) -> void:
 					logger.logResultsHeader(experiment_number)
 				logger.logResultsData(experiment_number, trial_count, false);
 			trial_count += 1
+			game_controller.resetBlackboard()
 			if (trial_count < trials):
 				initGame()
 			simulation_status_label.text = print_simulation_status()
@@ -135,6 +135,7 @@ func _process(delta: float) -> void:
 					logger.logResultsHeader(experiment_number)
 				logger.logResultsData(experiment_number, trial_count, true);
 			trial_count += 1
+			game_controller.resetBlackboard()
 			if (trial_count < trials):
 				initGame()
 			simulation_status_label.text = print_simulation_status()

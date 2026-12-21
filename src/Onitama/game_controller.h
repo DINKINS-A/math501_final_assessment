@@ -81,6 +81,7 @@ private:
     bool isValidMove(size_t row, size_t col);
     void updateBlackboardState();
     void stopGame();
+    void resetBlackboard();
 
     // Initialization
     void initGame();
