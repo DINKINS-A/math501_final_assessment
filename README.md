@@ -76,3 +76,6 @@ The source code I have written heavily relies on this framework.
 
 # AI-related Classes
 Some of the classes were written by referencing the Week4 MCTS lab in MATH501.
+
+# Assets
+The assets for the chess pieces were not created by me and can be found here: https://deja-view.itch.io/chess-assets.
