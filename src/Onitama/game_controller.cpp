@@ -151,6 +151,12 @@ void GameController::setupGame() {
     m_global_blackboard->addNewValue<float>("SufficiencyThreshold", m_sufficiency_threshold);
     m_global_blackboard->addNewValue<bool>("HeuristicEnabled", m_use_heuristic);
     m_global_blackboard->addNewValue<bool>("SufficiencyThresholdEnabled", m_use_sufficiency_threshold);
+    m_global_blackboard->addNewValue<int>("NumAIMoves", 0);
+    m_global_blackboard->addNewValue<bool>("CanWinNextTurn", false);
+    m_global_blackboard->addNewValue<int>("AIBlunders", 0);
+    m_global_blackboard->addNewValue<int>("OpponentPieceCount", 5);
+    m_global_blackboard->addNewValue<int>("AIPieceCount", 5);
+    m_global_blackboard->addNewValue<int>("OpportunitiesSeized", 0);
     updateBlackboardState();
 
     StartingPlayer _starter = startingPlayer;

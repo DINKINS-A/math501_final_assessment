@@ -4,6 +4,7 @@
 
 #include "game_board.h"
 #include "game_state.h"
+#include "ai_blackboard_global_onitama.h"
 
 /*
  * OnitamaNode represents a node in a Onitama Monte-Carlo Tree Search tree
@@ -18,6 +19,8 @@ private:
     float m_sufficiency_threshold = 0.6f;
     bool m_heuristic_enabled = false;
     bool m_sufficiency_threshold_enabled = false;
+
+    AIBlackboard_GlobalOnitama* m_global_blackboard;
 
     std::vector<OnitamaNode*> m_branches;
     OnitamaNode *m_parent;
@@ -55,6 +58,7 @@ public:
     void setActivePlayer(BoardSquareState active_player);
     void setParent(OnitamaNode* parent);
     BoardSquareState getOppositeMove(BoardSquareState player_marker) const;
+    BoardSquareState getSimulationWinner() const;
 
     // MCTS steps
     OnitamaNode* select();

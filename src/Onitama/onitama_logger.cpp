@@ -51,8 +51,17 @@ void OnitamaLogger::logResultsData(int experiment_number, int trial_number, bool
         return;
     }
 
+    // Get data
+    int num_moves_taken = m_global_blackboard->getValue<int>("NumAIMoves");
+    int blunders = m_global_blackboard->getValue<int>("AIBlunders");
+    int opp_piece_count = m_global_blackboard->getValue<int>("OpponentPieceCount");
+    int ai_piece_count = m_global_blackboard->getValue<int>("AIPieceCount");
+    int opportunities_seized = m_global_blackboard->getValue<int>("OpportunitiesSeized");
+
     // Write data
-    output_file << std::to_string(trial_number) + ", " + std::to_string(trial_result) + "\n";
+    output_file << std::to_string(trial_number) + ", " + std::to_string(trial_result) + ", " + std::to_string(num_moves_taken) + ", ";
+    output_file << std::to_string(blunders) + ", " + std::to_string(opportunities_seized) + ", " + std::to_string(ai_piece_count) + ", ";
+    output_file << std::to_string(opp_piece_count) + "\n";
 
     output_file.close();
 }

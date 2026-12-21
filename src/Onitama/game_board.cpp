@@ -1,3 +1,4 @@
+#include <algorithm>
 #include "game_board.h"
 #include "../AI_Framework/Global/AIRandom_Global.h"
 
@@ -140,6 +141,19 @@ void GameBoard::setExtraMoveCard(MOVE_CARD new_move_card) {
 
 std::vector<BoardSquareState> GameBoard::getBoardState() const {
     return m_board;
+}
+
+int GameBoard::getPieceCount(BoardSquareState player_marker) const {
+    switch (player_marker)
+    {
+    case P1_KING:
+        return std::count(m_board.begin(), m_board.end(), player_marker) + std::count(m_board.begin(), m_board.end(), P1_PAWN);
+    case P2_KING:
+        return std::count(m_board.begin(), m_board.end(), player_marker) + std::count(m_board.begin(), m_board.end(), P2_PAWN);
+    default:
+        break;
+    }
+    return 0;
 }
 
 GameAction::GameAction(OnitamaMove move, BoardSquareState player_marker) {

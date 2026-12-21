@@ -11,6 +11,7 @@ OnitamaNode::OnitamaNode() {
     m_parent = nullptr;
     m_active_player = NONE;
     m_simulation_winner = NONE;
+    m_global_blackboard = AIBlackboard_GlobalOnitama::getInstance();
 }
 
 OnitamaNode::~OnitamaNode() {
@@ -225,12 +226,15 @@ OnitamaNode* OnitamaNode::findHighestRankingChild() {
     if (m_branches.empty())
         return NULL;
 
-    if (m_heuristic_enabled) {
-        BoardSquareState _ai_marker = (BoardSquareState)AIBlackboard_GlobalOnitama::getInstance()->getValue<int>("AIMarker");
-        for (auto& child: m_branches)
-            if (child->m_simulation_winner == _ai_marker && child->isEndState()) 
+    BoardSquareState _ai_marker = (BoardSquareState)AIBlackboard_GlobalOnitama::getInstance()->getValue<int>("AIMarker");
+    for (auto& child: m_branches)
+        if (child->m_simulation_winner == _ai_marker && child->isEndState())  {
+            m_global_blackboard->editValue<bool>("CanWinNextTurn", true);
+            if (m_heuristic_enabled)
                 return child;
-    }
+            else
+                break;
+        }
     
     size_t max_child_index = m_branches.size() - 1;
     float max_win_rate = m_branches[max_child_index]->m_wins / m_branches[max_child_index]->m_visits;
@@ -322,4 +326,8 @@ else if (player_marker == BoardSquareState::P2_KING)
 }
 else
 	return BoardSquareState::NONE;
+}
+
+BoardSquareState OnitamaNode::getSimulationWinner() const {
+    return m_simulation_winner;
 }

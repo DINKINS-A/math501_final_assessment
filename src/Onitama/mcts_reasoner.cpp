@@ -70,6 +70,21 @@ void MCTS_Reasoner::Think() {
     std::vector <std::pair<int, int>> _node_action_start_coordinate;
     std::vector <std::pair<int, int>> _node_action_end_coordinate;
     std::vector <OnitamaMove> _moves;
+    int _blunders = m_global_blackboard->getValue<int>("AIBlunders");
+    // blunders if it misses a win
+    if (m_global_blackboard->getValue<bool>("CanWinNextTurn") && (highest_ranking_child->getSimulationWinner() != _ai_marker || !highest_ranking_child->isEndState()))
+        _blunders++;
+    
+    int _opponent_piece_count = highest_ranking_child->getGameState().getGameBoard().getPieceCount(_player_marker);
+    int _ai_piece_count = highest_ranking_child->getGameState().getGameBoard().getPieceCount(_ai_marker);
+    int _opportunities_seized = m_global_blackboard->getValue<int>("OpportunitiesSeized");
+
+    if (_opponent_piece_count != m_global_blackboard->getValue<int>("OpponentPieceCount")) {
+        if (_opponent_piece_count < _ai_piece_count) {
+            _opportunities_seized++;
+        }
+    }
+    
 
     //TODO - Update this for starting and ending coordinate
     m_global_blackboard->editValue<AIMath_Global::Vector2f>("AIMove", AIMath_Global::Vector2f(best_action.getMove().getEndingCoordinate().first, best_action.getMove().getEndingCoordinate().second));
@@ -97,6 +112,11 @@ void MCTS_Reasoner::Think() {
     m_global_blackboard->editValue<std::vector<std::pair<int, int>>>("AINodeStartCoordinate", _node_action_start_coordinate);
     m_global_blackboard->editValue<std::vector<std::pair<int, int>>>("AINodeEndCoordinate", _node_action_end_coordinate);
     m_global_blackboard->editValue<std::vector<OnitamaMove>>("AIMoves", _moves);
+    m_global_blackboard->editValue<int>("NumAIMoves", m_global_blackboard->getValue<int>("NumAIMoves") + 1);
+    m_global_blackboard->editValue<int>("AIBlunders", _blunders);
+    m_global_blackboard->editValue<int>("OpponentPieceCount", _opponent_piece_count);
+    m_global_blackboard->editValue<int>("AIPieceCount", _ai_piece_count);
+    m_global_blackboard->editValue<int>("OpportunitiesSeized", _opportunities_seized);
 
     delete m_root_node;
 }

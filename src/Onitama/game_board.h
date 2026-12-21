@@ -59,6 +59,7 @@ public:
     std::vector<std::pair<int, int>> getMoveCoordinates(MOVE_CARD move_card) const;
     std::pair<size_t, size_t> getShrineCoordinates(BoardSquareState player) const;
     bool isLegalMoveForPlayer(size_t row, size_t col, BoardSquareState active_player) const;
+    int getPieceCount(BoardSquareState player_marker) const;
 
 };
 

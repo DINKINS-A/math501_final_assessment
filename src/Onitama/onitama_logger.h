@@ -12,7 +12,7 @@ GDCLASS(OnitamaLogger, Object);
 
 private:
     std::string m_file_name_prefix = "onitama_mcts_experiment_result_";
-    std::string m_table_header = "TRIAL #, WON\n";
+    std::string m_table_header = "TRIAL #, WON, MOVES TAKEN, BLUNDERS, OPPORTUNITIES SEIZED, AI PIECE COUNT, OPP PIECE COUNT\n";
 
     AIBlackboard_GlobalOnitama* m_global_blackboard;
     AILogger_Global* m_global_logger;
