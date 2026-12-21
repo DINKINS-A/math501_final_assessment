@@ -16,7 +16,6 @@ private:
     std::string m_file_name_prefix;
     std::string m_table_header = "TRIAL #, WON, MOVES TAKEN, BLUNDERS, OPPORTUNITIES SEIZED, AI PIECE COUNT, OPP PIECE COUNT\n";
 
-    AIBlackboard_GlobalOnitama* m_global_blackboard;
     AILogger_Global* m_global_logger;
 
 protected:

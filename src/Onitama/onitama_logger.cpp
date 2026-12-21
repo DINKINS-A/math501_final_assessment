@@ -3,7 +3,6 @@
 #include <godot_cpp/core/class_db.hpp>
 
 OnitamaLogger::OnitamaLogger() {
-    m_global_blackboard = AIBlackboard_GlobalOnitama::getInstance();
     m_global_logger = AILogger_Global::getInstance();
 
     // prepend the time the experiment was logged to the file name
@@ -35,12 +34,14 @@ void OnitamaLogger::logResultsHeader(int experiment_number) {
         return;
     }
 
+    AIBlackboard_GlobalOnitama* global_blackboard = AIBlackboard_GlobalOnitama::getInstance();
+
     // Gather settings data
-    int max_iterations = m_global_blackboard->getValue<int>("MaxRuns");
-    float exploration_constant = m_global_blackboard->getValue<float>("ExplorationConstant");
-    float sufficiency_threshold = m_global_blackboard->getValue<float>("SufficiencyThreshold");
-    bool heuristic_enabled = m_global_blackboard->getValue<bool>("HeuristicEnabled");
-    bool sufficiency_threshold_enabled = m_global_blackboard->getValue<bool>("SufficiencyThresholdEnabled");
+    int max_iterations = global_blackboard->getValue<int>("MaxRuns");
+    float exploration_constant = global_blackboard->getValue<float>("ExplorationConstant");
+    float sufficiency_threshold = global_blackboard->getValue<float>("SufficiencyThreshold");
+    bool heuristic_enabled = global_blackboard->getValue<bool>("HeuristicEnabled");
+    bool sufficiency_threshold_enabled = global_blackboard->getValue<bool>("SufficiencyThresholdEnabled");
 
     // Write settings
     output_file << "EXPERIMENT #: " + std::to_string(experiment_number) + "\n";
@@ -64,12 +65,14 @@ void OnitamaLogger::logResultsData(int experiment_number, int trial_number, bool
         return;
     }
 
+    AIBlackboard_GlobalOnitama* global_blackboard = AIBlackboard_GlobalOnitama::getInstance();
+
     // Get data
-    int num_moves_taken = m_global_blackboard->getValue<int>("NumAIMoves");
-    int blunders = m_global_blackboard->getValue<int>("AIBlunders");
-    int opp_piece_count = m_global_blackboard->getValue<int>("OpponentPieceCount");
-    int ai_piece_count = m_global_blackboard->getValue<int>("AIPieceCount");
-    int opportunities_seized = m_global_blackboard->getValue<int>("OpportunitiesSeized");
+    int num_moves_taken = global_blackboard->getValue<int>("NumAIMoves");
+    int blunders = global_blackboard->getValue<int>("AIBlunders");
+    int opp_piece_count = global_blackboard->getValue<int>("OpponentPieceCount");
+    int ai_piece_count = global_blackboard->getValue<int>("AIPieceCount");
+    int opportunities_seized = global_blackboard->getValue<int>("OpportunitiesSeized");
 
     // Write data
     output_file << std::to_string(trial_number) + ", " + std::to_string(trial_result) + ", " + std::to_string(num_moves_taken) + ", ";
