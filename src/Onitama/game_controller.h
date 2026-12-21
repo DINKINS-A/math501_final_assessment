@@ -50,9 +50,9 @@ protected:
 
 private:
     // MCTS Parameters
-    int m_max_iterations = 50000;
-    float m_exploration_constant = 2.0f;
-    float m_sufficiency_threshold = 0.6f;
+    int m_max_iterations;
+    float m_exploration_constant;
+    float m_sufficiency_threshold;
     bool m_use_heuristic = false;
     bool m_use_sufficiency_threshold = false;
 

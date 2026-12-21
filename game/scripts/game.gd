@@ -75,10 +75,6 @@ var experiment_number = 0;
 func _ready() -> void:
 	simulation_status_label.text = print_simulation_status()
 	turn_delay = turn_timer_spinbox.value
-	trials = trials_spinbox.value
-	exploration_constant = exploration_constant_spinbox.value
-	sufficiency_threshold = sufficienty_threshold_spinbox.value
-	max_iterations = iterations_spinbox.value
 	initGame()
 	simulation_status_label.text = print_simulation_status()
 	
@@ -146,6 +142,10 @@ func _input(event: InputEvent) -> void:
 
 func initGame():
 	game_controller = GameController.new();
+	trials = trials_spinbox.value
+	exploration_constant = exploration_constant_spinbox.value
+	sufficiency_threshold = sufficienty_threshold_spinbox.value
+	max_iterations = iterations_spinbox.value
 	game_controller.init(max_iterations, exploration_constant, sufficiency_threshold, heuristic_enabled, st_enabled);
 	render_board()
 	game_controller.setupGame();
@@ -171,12 +171,7 @@ func print_simulation_status() -> String:
 	""" % [trial_count, ai_wins, trials]
 
 func resetExperiment() ->void:
-	if (trial_count >= trials and !game_controller.isGameRunning() and !is_experiment_running):
-		turn_delay = turn_timer_spinbox.value
-		trials = trials_spinbox.value
-		exploration_constant = exploration_constant_spinbox.value
-		sufficiency_threshold = sufficienty_threshold_spinbox.value
-		max_iterations = iterations_spinbox.value
+	if ((trial_count == 0 or trial_count >= trials) and !is_experiment_running):
 		ai_wins = 0
 		random_wins = 0
 		trial_count = 0
@@ -283,6 +278,7 @@ func toggle_ui_enabled():
 	exploration_constant_spinbox.editable = !exploration_constant_spinbox.editable;
 	sufficienty_threshold_spinbox.editable = !sufficienty_threshold_spinbox.editable;
 	iterations_spinbox.editable = !iterations_spinbox.editable;
+	trials_spinbox.editable = !trials_spinbox.editable;
 
 func _on_turn_timer_spinbox_value_changed(value: float) -> void:
 	turn_delay = value
